@@ -2,10 +2,10 @@
    Drag the loose pieces back into the hole; then her head takes a lap around the page. */
 const PUZZLE = {
   image: 'images/dog.jpg', imageW: 1600, imageH: 903,
-  face: 'images/dog-face.jpg',   // swap for 'images/dog-head.png' once the cut-out is in
+  face: 'images/dog-face.png',
   cols: 8, rows: 5,
   missing: [[1, 5], [2, 4], [2, 5], [2, 6], [3, 5]],  // [row, column] of the pieces that start loose
-  solvedText: 'Problem solved!'   // e.g. 'Problem solved! Say hi to ___.'
+  solvedText: 'Problem solved! Say hi to Millie.'
 };
 
 (() => {
@@ -68,8 +68,7 @@ const PUZZLE = {
     }
     holes.forEach(h => svgEl('path', { d: h.d, transform: h.tf, class: 'hole' }, board));
     const placedLayer = svgEl('g', { 'clip-path': 'url(#frameClip)' }, svg);
-    svgEl('rect', { x: fx, y: fy, width: fw, height: fh, rx: 12, class: 'frame' }, svg);
-
+    
     // the loose pieces, scattered on the right page
     holes.sort(() => Math.random() - .5).forEach((h, k) => {
       const g = svgEl('g', { class: 'piece' });
@@ -140,7 +139,7 @@ const PUZZLE = {
     orbit.appendChild(img);
     const size = box.width * .09;
     const cx = box.width / 2, cy = box.height / 2, rx = box.width * .42, ry = box.height * .36;
-    const endX = box.width * .72, endY = box.height * .66;
+    const endX = box.width * .72, endY = box.height * .68;
     const t0 = performance.now(), lap = 3200, land = 900;
     (function frame(now) {
       const el = now - t0;
@@ -153,7 +152,7 @@ const PUZZLE = {
         const t = Math.min(1, (el - lap) / land), e = 1 - Math.pow(1 - t, 3);
         const sx = cx, sy = cy - ry;
         x = sx + (endX - sx) * e; y = sy + (endY - sy) * e;
-        s = 1 + e * .4; rot = 360 + e * 0;
+        s = 1 + e * 1.2; rot = 360;
       }
       img.style.transform = `translate(${x - size / 2}px, ${y - size / 2}px) scale(${s}) rotate(${rot}deg)`;
       if (el < lap + land) requestAnimationFrame(frame);

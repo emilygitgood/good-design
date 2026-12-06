@@ -14,7 +14,7 @@ const REPLIES = [
   'okay that’s a great answer'
 ];
 const GOODBYE = 'thanks for talking with me :) good design listens, hears, AND responds. that’s what you just did!';
-const MY_NAME = 'emily_z';
+const MY_NAME = 'holyemolyz';
 
 (() => {
   const log = document.getElementById('imLog');
@@ -78,5 +78,42 @@ const MY_NAME = 'emily_z';
   });
   input.addEventListener('keydown', e => {
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); }
+  });
+})();
+
+/* the chat window can be dragged by its title bar and resized from its corner */
+(() => {
+  const win = document.getElementById('im');
+  const page = document.getElementById('dialogue');
+  const bar = win.querySelector('.im-title');
+  const grip = document.getElementById('imGrip');
+  const stacked = () => matchMedia('(max-width: 800px), (max-aspect-ratio: 1/1)').matches;
+
+  function track(e, onMove) {
+    e.preventDefault();
+    const start = { x: e.clientX, y: e.clientY };
+    const box = win.getBoundingClientRect(), pg = page.getBoundingClientRect();
+    e.target.setPointerCapture(e.pointerId);
+    const move = ev => onMove(ev.clientX - start.x, ev.clientY - start.y, box, pg);
+    const up = () => { e.target.removeEventListener('pointermove', move); e.target.removeEventListener('pointerup', up); };
+    e.target.addEventListener('pointermove', move);
+    e.target.addEventListener('pointerup', up);
+  }
+  const pct = (v, total) => (v / total * 100) + 'cqw';
+  bar.addEventListener('pointerdown', e => {
+    if (stacked()) return;
+    track(e, (dx, dy, box, pg) => {
+      const x = Math.max(0, Math.min(pg.width - box.width, box.left - pg.left + dx));
+      const y = Math.max(0, Math.min(pg.height - 30, box.top - pg.top + dy));
+      win.style.left = pct(x, pg.width); win.style.top = pct(y, pg.width);
+    });
+  });
+  grip.addEventListener('pointerdown', e => {
+    track(e, (dx, dy, box, pg) => {
+      const w = Math.max(220, Math.min(pg.right - box.left, box.width + dx));
+      const h = Math.max(200, Math.min(stacked() ? 700 : pg.bottom - box.top, box.height + dy));
+      win.style.width = stacked() ? w + 'px' : pct(w, pg.width);
+      win.style.height = stacked() ? h + 'px' : pct(h, pg.width);
+    });
   });
 })();

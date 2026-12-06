@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Good Design</title>
 <meta name="description" content="Ten principles of good design: an interactive book by Emily Zhou.">
-<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=11">
 </head>
 <body>
 
@@ -33,7 +33,7 @@
       <li><a href="#respect"><span>04</span>respects the user</a></li>
       <li><a href="#honest"><span>05</span>is honest</a></li>
       <li><a href="#joy"><span>06</span>sparks joy</a></li>
-      <li><a href="#problem"><span>07</span>problem-solves</a></li>
+      <li><a href="#problem"><span>07</span>problem solves</a></li>
       <li><a href="#iterative"><span>08</span>is iterative</a></li>
       <li><a href="#hands"><span>09</span>considers every hand it touches</a></li>
       <li><a href="#messy"><span>10</span>is messy</a></li>
@@ -67,6 +67,7 @@
         <p class="hint">Go on, push it again.</p>
       </div>
     </div>
+    <button class="link reset curious-reset" id="curiousReset" type="button">Start over &#8635;</button>
   </section>
 
   <!-- ============ 02 ESCAPES THE STUDIO ============ -->
@@ -92,12 +93,12 @@
     <img class="bg" src="images/dialogue-bg.jpg" alt="A tree's shadow on grass above, and the branching network of a slime mold below.">
     <!-- a retro instant-message window: built in js/dialogue.js -->
     <div class="im" id="im" role="group" aria-label="Chat with Emily">
-      <div class="im-title"><span class="im-icon"></span><span id="imTitle">emily_z &ndash; Conversation</span>
+      <div class="im-title"><span class="im-icon"></span><span id="imTitle">holyemolyz &ndash; Conversation</span>
         <span class="im-btns" aria-hidden="true"><i>_</i><i>&#9633;</i><i>&times;</i></span></div>
       <div class="im-menu" aria-hidden="true"><u>F</u>ile <u>E</u>dit <u>A</u>ctions <u>H</u>elp</div>
       <div class="im-body">
         <div class="im-chat">
-          <div class="im-to">To: <b>emily_z</b> &lt;good design&gt;</div>
+          <div class="im-to">To: <b>holyemolyz</b> &lt;good design&gt;</div>
           <div class="im-log" id="imLog" aria-live="polite"></div>
           <form class="im-send" id="imForm" autocomplete="off">
             <div class="im-tools" aria-hidden="true"><b>A</b> &#9786; &#9993;</div>
@@ -108,12 +109,14 @@
           </form>
         </div>
         <div class="im-pics" aria-hidden="true">
-          <div class="im-pic"><img src="images/emily-avatar.jpg" alt=""></div>
+          <div class="im-pic"><img src="images/profilepic.jpg" alt=""></div>
           <div class="im-pic you"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#ffd23f" stroke="#c99700" stroke-width="1.5"/><circle cx="14" cy="16" r="2.2"/><circle cx="26" cy="16" r="2.2"/><path d="M12 24 q8 7 16 0" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"/></svg></div>
         </div>
       </div>
+      <span class="im-grip" id="imGrip" aria-hidden="true"></span>
       <div class="im-status" id="imStatus">Say hi! Your answers stay on your computer.</div>
     </div>
+    <div class="dialogue-shade" aria-hidden="true"></div>
     <h2 class="dialogue-title">Is a dialogue</h2>
     <p class="dialogue-body">We are in relationship to the world, which means reciprocity is a requirement. Listen, hear, AND respond.</p>
   </section>
@@ -143,36 +146,13 @@
     <h2 class="honest-title">Is honest</h2>
     <p class="honest-body">The objects we design tell a story through their form, materials, and function. Good design is honest in its storytelling with nothing insincere or superfluous.</p>
     <p class="honest-hint hint">Move down the pencil to read its label.</p>
-    <svg class="pencil" id="pencil" viewBox="0 0 90 1000" role="img" aria-label="A yellow pencil, point up">
-      <defs>
-        <linearGradient id="gYellow" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#ffcf3a"/><stop offset=".33" stop-color="#ffcf3a"/>
-          <stop offset=".33" stop-color="#f4b31a"/><stop offset=".66" stop-color="#f4b31a"/>
-          <stop offset=".66" stop-color="#d9930f"/><stop offset="1" stop-color="#d9930f"/>
-        </linearGradient>
-        <linearGradient id="gMetal" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#f4f4f4"/><stop offset=".45" stop-color="#bdbdbd"/><stop offset="1" stop-color="#8a8a8a"/>
-        </linearGradient>
-        <linearGradient id="gEraser" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#ec6b6b"/><stop offset="1" stop-color="#c94545"/>
-        </linearGradient>
-      </defs>
-      <!-- drawn lying down, then stood up (eraser at the bottom, point at the top) -->
-      <g transform="translate(0 1000) rotate(-90)">
-        <g class="part" data-part="eraser"><rect x="0" y="-20" width="78" height="130" fill="transparent"/><path d="M78 12 H22 Q10 12 10 45 Q10 78 22 78 H78 Z" fill="url(#gEraser)"/></g>
-        <g class="part" data-part="ferrule"><rect x="76" y="-20" width="70" height="130" fill="transparent"/>
-          <rect x="76" y="9" width="70" height="72" fill="url(#gMetal)"/>
-          <path d="M90 9v72M100 9v72M122 9v72M132 9v72" stroke="#7d7d7d" stroke-width="2"/>
-        </g>
-        <g class="part" data-part="paint"><rect x="146" y="-20" width="640" height="130" fill="transparent"/>
-          <rect x="146" y="12" width="640" height="66" fill="url(#gYellow)"/>
-          <text x="400" y="51" class="stamp">HB &nbsp; No. 2</text></g>
-        <g class="part" data-part="wood"><rect x="786" y="-20" width="126" height="130" fill="transparent"/>
-          <path d="M786 12 L912 38 L912 52 L786 78 Z" fill="#e7bf8f"/>
-          <path d="M786 12 L800 24 L786 31 Z M786 78 L800 66 L786 59 Z" fill="#d9930f" opacity=".9"/>
-        </g>
-        <g class="part" data-part="graphite"><rect x="912" y="-20" width="88" height="130" fill="transparent"/><path d="M912 38 L985 45 L912 52 Z" fill="#3b3b3d"/></g>
-      </g>
+    <svg class="pencil" id="pencil" viewBox="0 0 30 545" role="img" aria-label="A yellow pencil, point up">
+      <image href="images/pencil.png" x="0" y="0" width="30" height="545"/>
+      <g class="part" data-part="graphite"><rect x="-60" y="0" width="150" height="18" fill="transparent"/><rect class="veil" x="0" y="0" width="30" height="18"/></g>
+      <g class="part" data-part="wood"><rect x="-60" y="18" width="150" height="29" fill="transparent"/><rect class="veil" x="0" y="18" width="30" height="29"/></g>
+      <g class="part" data-part="paint"><rect x="-60" y="47" width="150" height="440" fill="transparent"/><rect class="veil" x="0" y="47" width="30" height="440"/></g>
+      <g class="part" data-part="ferrule"><rect x="-60" y="487" width="150" height="37" fill="transparent"/><rect class="veil" x="0" y="487" width="30" height="37"/></g>
+      <g class="part" data-part="eraser"><rect x="-60" y="524" width="150" height="21" fill="transparent"/><rect class="veil" x="0" y="524" width="30" height="21"/></g>
     </svg>
     <aside class="label-panel" id="labelPanel" aria-live="polite">
       <p class="label-kicker">Honest label</p>
@@ -203,12 +183,12 @@
   </section>
 
   <!-- ============ 07 PROBLEM-SOLVES ============ -->
-  <section class="spread problem" id="problem" data-title="Problem-Solves">
+  <section class="spread problem" id="problem" data-title="Problem Solves">
     <svg class="puzzle" id="puzzle" viewBox="0 0 1000 400" aria-label="A jigsaw puzzle of a dog with pieces missing. Drag the loose pieces into the hole."></svg>
-    <h2 class="problem-title">Problem-<br>solves</h2>
+    <h2 class="problem-title">Problem<br>solves</h2>
     <div class="problem-copy">
       <p>Every decision should be made with purpose and with clear intent to solve real problems for real users.</p>
-      <p class="hint" id="puzzleHint">Some pieces are missing. Can you put them back?</p>
+      <p class="hint" id="puzzleHint">Time to apply your problem solving for a surprise.</p>
     </div>
     <div class="orbit" id="orbit" aria-hidden="true"></div>
     <button class="link reset" id="puzzleReset" type="button">Shuffle &#8635;</button>
@@ -265,7 +245,7 @@
         <!-- these lines weren't in the exported SVGs, so they're live text for now -->
         <div class="layer mess-lines">
           <p class="ml ml1">Pobody&rsquo;s nerfect. Take <em>risks</em>, make <b class="din">A LOT</b> of</p>
-          <p class="ml ml2">, <em>go back</em> &lt;---------,</p>
+          <p class="ml ml2">, <em>go back</em> <span class="arrow">&lt;---------,</span></p>
           <p class="ml ml3">spread</p>
           <p class="ml ml4">out ,</p>
         </div>
@@ -283,7 +263,7 @@
   <!-- ============ BACK COVER ============ -->
   <section class="spread back" id="end" data-title="The End">
     <div class="back-inner">
-      <p class="shout">Good design is curious, escapes the studio, is a dialogue, respects the user, is honest, sparks joy, problem-solves, is iterative, considers every hand it touches, and is messy.</p>
+      <p class="shout">Good design is curious, escapes the studio, is a dialogue, respects the user, is honest, sparks joy, problem solves, is iterative, considers every hand it touches, and is messy.</p>
       <a class="link" href="#cover">Back to the beginning &#8634;</a>
     </div>
   </section>
@@ -299,17 +279,17 @@
 
 <canvas id="confetti" aria-hidden="true"></canvas>
 
-<script src="js/book.js?v=7"></script>
-<script src="js/curious.js?v=7"></script>
-<script src="js/escape.js?v=7"></script>
-<script src="js/dialogue.js?v=7"></script>
-<script src="js/respect.js?v=7"></script>
-<script src="js/honest.js?v=7"></script>
-<script src="js/joy.js?v=7"></script>
-<script src="js/puzzle.js?v=7"></script>
-<script src="js/iterative.js?v=7"></script>
-<script src="js/lego.js?v=7"></script>
-<script src="js/hands.js?v=7"></script>
-<script src="js/messy.js?v=7"></script>
+<script src="js/book.js?v=11"></script>
+<script src="js/curious.js?v=11"></script>
+<script src="js/escape.js?v=11"></script>
+<script src="js/dialogue.js?v=11"></script>
+<script src="js/respect.js?v=11"></script>
+<script src="js/honest.js?v=11"></script>
+<script src="js/joy.js?v=11"></script>
+<script src="js/puzzle.js?v=11"></script>
+<script src="js/iterative.js?v=11"></script>
+<script src="js/lego.js?v=11"></script>
+<script src="js/hands.js?v=11"></script>
+<script src="js/messy.js?v=11"></script>
 </body>
 </html>

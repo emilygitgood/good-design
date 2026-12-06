@@ -42,12 +42,12 @@
   // ---------- tray ----------
   svgEl('rect', { x: 0, y: 0, width: 1000, height: 400, fill: '#fff' }, svg);
   const tray = svgEl('rect', { x: 0, y: 0, width: TRAY_W, height: 400, class: 'tray', fill: '#f6f5f2' }, svg);
-  const title = svgEl('text', { x: 24, y: 46, 'font-size': 26, 'font-weight': 700, 'font-style': 'oblique', 'font-family': 'Helvetica Neue, Helvetica, Arial, sans-serif' }, svg);
+  const title = svgEl('text', { x: 24, y: 46, 'font-size': 26, 'font-weight': 700, 'font-family': 'Helvetica Neue, Helvetica, Arial, sans-serif' }, svg);
   title.textContent = 'YOUR TURN';
   const sub = svgEl('text', { x: 24, y: 66, 'font-size': 12, fill: '#444', 'font-family': 'Helvetica Neue, Helvetica, Arial, sans-serif' }, svg);
   sub.textContent = 'Build your own iteration.';
-  ['Drop a brick back here to remove it.', 'Double-click a brick to flip it.'].forEach((line, i) => {
-    const t = svgEl('text', { x: 24, y: 378 + i * 13, 'font-size': 10.5, fill: '#777', 'font-family': 'Helvetica Neue, Helvetica, Arial, sans-serif' }, svg);
+  ['Drop a brick back here to remove it.'].forEach((line, i) => {
+    const t = svgEl('text', { x: 24, y: 384 + i * 13, 'font-size': 10.5, fill: '#777', 'font-family': 'Helvetica Neue, Helvetica, Arial, sans-serif' }, svg);
     t.textContent = line;
   });
 

@@ -1,15 +1,22 @@
 /* 02 Escapes the Studio: a grid of little specimen bags. Click one to read its story.
    Add your objects here. Put each picture (a transparent PNG) in images/escape/.
-   Up to 21 fit in the grid; empty spots show as empty bags. */
+   The bags lay themselves out to fit however many objects there are. */
 const ESCAPE_OBJECTS = [
-  // { img: 'images/escape/ticket.png', name: 'Concert ticket', from: 'Chicago, 2023', story: 'Why I kept it...' },
+  // TODO: replace each "from" and "story" with your own words
+  { img: 'images/escape/postcard.png', name: 'Redwoods postcard', from: 'Where it came from', story: 'Why I kept it.' },
+  { img: 'images/escape/lego.png', name: 'Crash-test minifig', from: 'Where it came from', story: 'Why I kept it.' },
+  { img: 'images/escape/necklace.png', name: 'Painted locket', from: 'Where it came from', story: 'Why I kept it.' },
+  { img: 'images/escape/pin.png', name: 'Taxi pin', from: 'Where it came from', story: 'Why I kept it.' },
+  { img: 'images/escape/guy.png', name: 'Little cat', from: 'Where it came from', story: 'Why I kept it.' },
+  { img: 'images/escape/buton.png', name: 'Button', from: 'Where it came from', story: 'Why I kept it.' },
+  { img: 'images/escape/pistachio.png', name: 'Stone', from: 'Where it came from', story: 'Why I kept it.' },
 ];
 
 (() => {
   const grid = document.getElementById('bags');
   const card = document.getElementById('specimen');
   const $ = id => document.getElementById(id);
-  const SLOTS = 21;
+  const SLOTS = ESCAPE_OBJECTS.length;
 
   for (let i = 0; i < SLOTS; i++) {
     const o = ESCAPE_OBJECTS[i];

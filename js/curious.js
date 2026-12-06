@@ -16,4 +16,5 @@
   btn.addEventListener('pointerleave', () => btn.classList.remove('pressed'));
   btn.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); press(); } });
   btn.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') release(); });
+  document.getElementById('curiousReset').addEventListener('click', () => page.classList.remove('done'));
 })();

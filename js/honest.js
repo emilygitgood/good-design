@@ -52,7 +52,7 @@ const PENCIL_PARTS = {
       $('labelHands').textContent = p.hands;
     }
     // line the label up with the part of the pencil you're on
-    const box = page.getBoundingClientRect(), r = g.querySelector('path, rect:not([fill=transparent])').getBoundingClientRect();
+    const box = page.getBoundingClientRect(), r = g.querySelector('.veil').getBoundingClientRect();
     const mid = r.top + r.height / 2 - box.top;
     const h = panel.offsetHeight;
     const top = Math.max(box.height * .03, Math.min(box.height * .97 - h, mid - h / 2));
