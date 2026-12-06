@@ -69,7 +69,7 @@
       const fig = wavingFigure(me, 'introMe', 0);
       // Millie: hidden from the still drawing, and drawn again on her own so she can walk
       fig.defs.querySelector('mask').appendChild(el('rect', { x: DOG.x, y: DOG.y, width: DOG.w, height: DOG.h, fill: '#000' }));
-      fig.body.append(...children(dog));
+      // (millie.svg, with the ground line, isn't drawn any more: Millie hops freely on her own)
       // keep the <style> of each file so its colours still apply
       const styles = [me, dog, go, walk].flatMap(s => [...s.querySelectorAll('style')].map(n => n.cloneNode(true)));
       const svg = el('svg', { viewBox: '0 0 1229.45 572.34', class: 'art-svg' }, [
