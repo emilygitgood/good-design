@@ -22,6 +22,31 @@ const LEGO_BOXES = [
       const lo = Math.min(d[i], d[i + 1], d[i + 2]);
       d[i + 3] = lo > 236 ? 0 : lo > 212 ? Math.round((236 - lo) / 24 * 255) : 255;
     }
+    // drop the thin black connecting lines: anything narrower than ~5px is erased,
+    // then the solid lego shapes are grown back to their full size
+    const N = W * H, solid = new Uint8Array(N);
+    for (let k = 0; k < N; k++) solid[k] = d[k * 4 + 3] > 128 ? 1 : 0;
+    const pass = (a, r, horiz, mode) => {
+      const out = new Uint8Array(N);
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        let hit = mode === 'all' ? 1 : 0;
+        for (let s = -r; s <= r; s++) {
+          const xx = horiz ? x + s : x, yy = horiz ? y : y + s;
+          const v = xx < 0 || yy < 0 || xx >= W || yy >= H ? 0 : a[yy * W + xx];
+          if (mode === 'all' && !v) { hit = 0; break; }
+          if (mode === 'any' && v) { hit = 1; break; }
+        }
+        out[y * W + x] = hit;
+      }
+      return out;
+    };
+    let m = pass(pass(solid, 2, true, 'all'), 2, false, 'all');   // erode
+    m = pass(pass(m, 4, true, 'any'), 4, false, 'any');            // grow back
+    // only the thin bits that are dark ink are lines (the thin white window frames stay)
+    const ink = new Uint8Array(N);
+    for (let k = 0; k < N; k++) ink[k] = !m[k] && Math.max(d[k * 4], d[k * 4 + 1], d[k * 4 + 2]) < 120 ? 1 : 0;
+    const near = pass(pass(ink, 2, true, 'any'), 2, false, 'any');  // plus the soft grey edge around each line
+    for (let k = 0; k < N; k++) if (near[k] && !m[k]) d[k * 4 + 3] = 0;
     ctx.putImageData(px, 0, 0);
     const cut = c.toDataURL('image/png');
     wrap.style.setProperty('--cut', `url(${cut})`);

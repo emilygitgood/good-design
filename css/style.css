@@ -12,6 +12,12 @@
   --desk: #ebe8e2;
   --orange: #f26a21;     /* the accent color: hints, highlights, active things */
   --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* one set of sizes for every spread, so titles and text match from page to page */
+  --title: 6.2cqw;                       /* every principle's title (Sparks Joy has its own) */
+  --body: clamp(11px, 1.25cqw, 20px);    /* every description */
+  --lh: 1.32;                            /* line height of descriptions */
+  --gap: 1.6cqw;                         /* space between a title, its text, and the orange hint */
+  --edge: 3.5cqw;                        /* margin from the edge of the page */
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -79,14 +85,23 @@ img { display: block; max-width: 100%; }
   line-height: .95; letter-spacing: -.015em;
   font-size: 3.6cqw; margin-bottom: 1.4cqw;
 }
-.copy p { font-size: clamp(11px, 1.12cqw, 19px); line-height: 1.45; color: #333; max-width: 46ch; }
-.copy p + p { margin-top: .8em; }
+.copy p { font-size: var(--body); line-height: var(--lh); color: #333; max-width: 46ch; }
+.copy p + p { margin-top: var(--gap); }
 .hint { color: var(--orange); font-weight: 700; font-size: clamp(11px, 1.05cqw, 17px); }
 .copy p.hint { color: var(--orange); }
 .link {
   font-size: clamp(11px, 1cqw, 16px); font-weight: 700; text-decoration: underline;
   text-underline-offset: 3px; cursor: pointer;
 }
+
+/* the shared title + text block */
+.t-block { position: absolute; z-index: 5; }
+.t-title {
+  margin: 0 0 var(--gap); font-size: var(--title); line-height: 1; font-weight: 700; font-style: normal;
+  text-transform: uppercase; letter-spacing: -.015em;
+}
+.t-body { font-size: var(--body); line-height: var(--lh); }
+.t-block .hint { margin-top: var(--gap); }
 
 /* ---------- Pager ---------- */
 .pager {
@@ -141,7 +156,7 @@ img { display: block; max-width: 100%; }
 .curious .swap { transition: opacity .45s, transform .45s; }
 .curious .swap.before .shout { font-size: 4cqw; line-height: 1.05; margin-top: 3cqw; }
 .curious .swap.after { position: absolute; top: 0; left: 0; right: 0; opacity: 0; transform: translateY(1cqw); pointer-events: none; }
-.curious .swap.after .shout { font-size: 5.4cqw; }
+.curious .swap.after .shout { font-size: var(--title); line-height: 1; margin-bottom: var(--gap); }
 .curious.done .swap.before { opacity: 0; transform: translateY(-1cqw); pointer-events: none; }
 .curious.done .swap.after { opacity: 1; transform: none; pointer-events: auto; }
 .curious-reset { position: absolute; right: 3cqw; bottom: 2cqw; z-index: 6; opacity: 0; pointer-events: none; transition: opacity .4s; }
@@ -152,11 +167,7 @@ h1, h2, h3, .shout { text-wrap: balance; }
 p, dd, li { text-wrap: pretty; }
 
 /* ---------- 02 Escape the studio ---------- */
-.escape-title {
-  position: absolute; left: 1.8cqw; top: 1.2cqw; margin: 0;
-  font-size: 7.6cqw; line-height: 1.07; font-weight: 700; text-transform: uppercase; letter-spacing: -.01em;
-}
-.escape-body { position: absolute; left: 1.8cqw; bottom: 2.3cqw; width: 29cqw; font-size: clamp(10px, 1.13cqw, 19px); line-height: 1.3; }
+.escape-copy { left: var(--edge); top: var(--edge); width: 29cqw; }
 .bags {
   position: absolute; left: 36cqw; right: 3cqw; top: 3cqw; bottom: 3cqw;
   display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 1.8cqw 1.6cqw;
@@ -181,15 +192,18 @@ p, dd, li { text-wrap: pretty; }
 .bag:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 .specimen {
   position: absolute; left: 35cqw; right: 2.5cqw; top: 2.5cqw; bottom: 2.5cqw; z-index: 8;
-  background: #fff; border: 1.5px solid var(--ink); display: grid; grid-template-columns: 1fr 1fr; gap: 3cqw; padding: 3cqw;
+  background: #fff; border: 1px solid var(--ink); display: grid; grid-template-columns: 1fr 1fr; gap: 3cqw; padding: 3cqw;
   align-items: center; animation: pop .3s cubic-bezier(.3,1.4,.5,1);
 }
 .specimen[hidden] { display: none; }
 @keyframes pop { from { transform: scale(.95); opacity: 0; } }
 .specimen img { width: 100%; max-height: 28cqw; object-fit: contain; }
 .specimen h3 { font-size: 3cqw; line-height: 1; text-transform: uppercase; margin-bottom: 1cqw; }
-.specimen-from { color: var(--orange); font-weight: 700; margin-bottom: .8cqw; }
-.specimen p { font-size: clamp(11px, 1.15cqw, 18px); line-height: 1.45; }
+.specimen-rows dt { font-size: max(9px, .75cqw); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 1.1cqw; }
+.specimen-rows dt:first-child { margin-top: 0; }
+.specimen-rows dd { font-size: var(--body); line-height: var(--lh); margin-top: .25cqw; }
+.specimen-lesson { font-size: var(--body); line-height: var(--lh); color: var(--orange); font-weight: 700; margin-top: var(--gap); }
+.specimen .num { margin-bottom: .6cqw; }
 .specimen-close { position: absolute; right: 1cqw; top: .4cqw; font-size: 2.6cqw; line-height: 1; }
 
 /* ---------- 03 Dialogue ---------- */
@@ -197,13 +211,12 @@ p, dd, li { text-wrap: pretty; }
 .dialogue-shade { position: absolute; right: 0; bottom: 0; width: 55%; height: 70%; pointer-events: none;
   background: radial-gradient(ellipse at 100% 100%, rgba(0,0,0,.62), rgba(0,0,0,.3) 45%, transparent 72%); }
 .dialogue-title {
-  position: absolute; left: 3.4cqw; bottom: 3cqw; margin: 0; color: #fff;
-  font-size: 6.6cqw; line-height: .9; font-weight: 700; text-transform: uppercase; letter-spacing: -.01em;
+  position: absolute; left: var(--edge); bottom: var(--edge); margin: 0; color: #fff; z-index: 5;
   text-shadow: 0 .2cqw 1.5cqw rgba(0,0,0,.25);
 }
 .dialogue-body {
-  position: absolute; left: 70cqw; bottom: 3.2cqw; width: 27cqw; color: #fff;
-  font-size: clamp(11px, 1.45cqw, 22px); line-height: 1.25; text-shadow: 0 1px 8px rgba(0,0,0,.35);
+  position: absolute; left: 70cqw; bottom: var(--edge); width: 26.5cqw; color: #fff; z-index: 5;
+  text-shadow: 0 1px 8px rgba(0,0,0,.35);
 }
 /* the retro instant-message window */
 .im {
@@ -273,16 +286,12 @@ p, dd, li { text-wrap: pretty; }
 .respect .frame:focus-visible { outline: 3px solid var(--orange); }
 .respect.clear .sharp { opacity: 1; }
 .respect .stage { --l: 21.36%; --t: 5.6%; --r: 40.66%; --b: 99.67%; }
-.respect-title {
-  position: absolute; left: 54cqw; top: 2.6cqw; margin: 0; text-transform: uppercase;
-  font-size: 5.6cqw; line-height: .95; font-weight: 700; letter-spacing: -.02em; z-index: 5;
-}
-.respect-body { position: absolute; left: 54cqw; bottom: 3cqw; width: 30cqw; font-size: clamp(11px, 1.3cqw, 21px); line-height: 1.3; z-index: 5; }
+.respect-copy { left: 53.5cqw; bottom: var(--edge); width: 40cqw; }
+.respect-copy .t-body { max-width: 38cqw; }
 
 /* ---------- 05 Honest ---------- */
-.honest-title { position: absolute; left: 4.8cqw; top: 8.5cqw; margin: 0; font-size: 7.3cqw; line-height: 1; font-weight: 700; text-transform: uppercase; letter-spacing: -.01em; white-space: nowrap; }
-.honest-body { position: absolute; left: 4.85cqw; top: 17cqw; width: 30cqw; font-size: clamp(11px, 1.17cqw, 20px); line-height: 1.3; }
-.honest-hint { position: absolute; left: 4.85cqw; top: 23.5cqw; }
+.honest-copy { left: var(--edge); top: 5cqw; width: 42cqw; }
+.honest-copy .t-body { max-width: 34cqw; }
 .pencil { position: absolute; left: 66.4cqw; top: 5cqw; height: 32.4cqw; width: auto; aspect-ratio: 30 / 545; overflow: visible; }
 .pencil .part { cursor: ns-resize; outline: none; }
 .pencil .veil { fill: #fff; opacity: 0; transition: opacity .25s; pointer-events: none; }
@@ -322,7 +331,7 @@ p, dd, li { text-wrap: pretty; }
   border: .135em solid currentColor; border-radius: 50%; overflow: hidden; background: #fff; transition: background .7s;
 }
 .joy-o img { position: absolute; width: 215%; max-width: none; left: -48.5%; top: -2.4%; transition: filter .8s; }
-.joy-body { position: absolute; left: 2.2cqw; top: 10.4cqw; width: 34cqw; font-size: clamp(10px, 1.3cqw, 21px); line-height: 1.25; transition: color .7s; z-index: 2; }
+.joy-body { position: absolute; left: 2.2cqw; top: 12.4cqw; width: 34cqw; transition: color .7s; z-index: 2; }
 .smiski { position: absolute; height: auto; z-index: 2; transition: filter .8s, transform .3s; }
 .smiski:hover { transform: translateY(-.5cqw) rotate(-2deg); }
 .s-dig      { left: -1cqw; top: 15.5cqw; width: 24cqw; }
@@ -358,10 +367,8 @@ p, dd, li { text-wrap: pretty; }
 .puzzle .piece.placed { pointer-events: none; filter: none; }
 .puzzle .piece.placed .edge { stroke: rgba(255,255,255,.55); }
 .puzzle.solved .lines, .puzzle.solved .piece .edge { stroke: transparent; transition: stroke 1.2s; }
-.problem-title { position: absolute; left: 3.5cqw; top: 2.2cqw; margin: 0; font-size: 4.6cqw; line-height: .92; font-weight: 700; text-transform: uppercase; letter-spacing: -.01em; }
-.problem-copy { position: absolute; left: 55cqw; top: 3.4cqw; width: 34cqw; }
-.problem-copy p { font-size: clamp(11px, 1.35cqw, 21px); line-height: 1.3; }
-.problem-copy p + p { margin-top: .8em; }
+.problem-title { position: absolute; left: var(--edge); top: var(--edge); margin: 0; z-index: 5; pointer-events: none; }
+.problem-copy { left: 53.5cqw; top: var(--edge); width: 34cqw; }
 .problem .reset { position: absolute; right: 3cqw; bottom: 2cqw; z-index: 6; }
 .orbit { position: absolute; inset: 0; pointer-events: none; z-index: 8; }
 .orbit img { position: absolute; left: 0; top: 0; width: 9cqw; height: auto; will-change: transform; filter: drop-shadow(0 .4cqw .8cqw rgba(0,0,0,.25)); }
@@ -389,28 +396,22 @@ p, dd, li { text-wrap: pretty; }
 .lego-svg .swatch { cursor: pointer; }
 .lego-svg .swatch.on { stroke: #111; stroke-width: 3; }
 .lego-tools { position: absolute; right: 3cqw; bottom: 2.4cqw; display: flex; gap: 2cqw; z-index: 6; }
+.lego-copy { left: 28.5cqw; top: var(--edge); pointer-events: none; }
 
-/* ---------- 09 Every hand ---------- */
-.ring { position: absolute; left: 33cqw; top: 3cqw; width: 34cqw; height: 34cqw; }
-.ring-line { position: absolute; inset: 0; width: 100%; height: 100%; }
-.ring-center { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 14cqw; text-align: center; }
-.ring-center strong { display: block; font-size: 2.2cqw; text-transform: uppercase; }
-.ring-center span { display: block; margin-top: .5cqw; font-size: clamp(10px, .95cqw, 15px); color: #444; line-height: 1.35; }
-.step-dot { position: absolute; width: 6cqw; height: 6cqw; margin: -3cqw 0 0 -3cqw; border-radius: 50%; overflow: visible; transition: transform .2s; }
-.step-dot img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: .3cqw solid #fff; box-shadow: 0 0 0 1px #ccc; }
-.step-dot span {
-  position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: .3cqw;
-  font-size: clamp(10px, .9cqw, 14px); font-weight: 700; white-space: nowrap; background: #fff; padding: 0 .3em;
+/* ---------- 09 Lives in its context ---------- */
+.context .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.chips { position: absolute; inset: 0; }
+.chip { position: absolute; aspect-ratio: 1; border-radius: 50%; background: #fff; cursor: pointer; }
+.chip::before { content: ""; position: absolute; inset: -55%; border-radius: 50%; }  /* a bigger target to hover */
+.chip i {
+  position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: url(../images/context-bg.jpg) var(--bp) / 6000% 2400% no-repeat;
+  transition: transform .35s cubic-bezier(.3,1.6,.5,1), box-shadow .35s;
 }
-.step-dot:hover { transform: scale(1.08); }
-.step-dot.on img { box-shadow: 0 0 0 .3cqw var(--orange); }
-.step-dot.on span { color: var(--orange); }
-.step-panel { position: absolute; right: 3cqw; top: 3cqw; width: 27cqw; font-size: clamp(11px, 1.05cqw, 17px); line-height: 1.45; }
-.step-panel img { width: 100%; aspect-ratio: 16/10; object-fit: cover; margin-bottom: 1cqw; }
-.step-panel h3 { font-size: 2em; text-transform: uppercase; line-height: 1; margin-bottom: .4em; }
-.step-panel .num { margin-bottom: .3cqw; }
-.hands-line { font-weight: 700; margin-bottom: .4em; }
-.step-panel #stepText { color: #333; }
+.chip:hover { z-index: 3; }
+.chip:hover i { transform: translateY(-.7cqw) scale(1.4) rotate(var(--tilt, 0deg)); box-shadow: 0 .55cqw .7cqw rgba(0,0,0,.22); }
+.context-title { position: absolute; left: 58cqw; bottom: var(--edge); margin: 0; z-index: 5; pointer-events: none; }
+.context-body { position: absolute; left: 77cqw; top: 18.4cqw; width: 19.5cqw; z-index: 5; pointer-events: none; }
 
 /* ---------- 10 Messy ---------- */
 .messy .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -462,7 +463,7 @@ p, dd, li { text-wrap: pretty; }
   }
   .spread::after { display: none; }
   .pager { display: none; }
-  .cover, .hands, .back, .curious { aspect-ratio: auto; }
+  .cover, .back, .curious { aspect-ratio: auto; }
   .cover { display: block; padding: 40px 20px; }
   .cover-left { padding: 0; }
   .cover h1 { font-size: 22vw; }
@@ -478,14 +479,6 @@ p, dd, li { text-wrap: pretty; }
   .curious .swap.after { padding: 0 20px; }
   .curious .swap.after .shout { font-size: 30px; }
   .copy p { font-size: 16px; }
-  .hands .copy { position: static; width: auto; padding: 20px 20px 0; }
-  .hands .shout { font-size: 30px; }
-  .hands .stage { position: relative; aspect-ratio: 1 / 1; }
-  .ring { left: 8%; top: 8%; width: 84%; height: 84%; }
-  .ring-center strong { font-size: 18px; } .ring-center span { font-size: 12px; } .ring-center { width: 40%; }
-  .step-dot { width: 14vw; height: 14vw; margin: -7vw 0 0 -7vw; }
-  .step-dot span { font-size: 11px; }
-  .step-panel { position: static; width: auto; padding: 0 20px 28px; font-size: 16px; }
   .back-inner { position: static; padding: 48px 20px; }
   .back .shout { font-size: 24px; }
   .im { font-size: 7px; }
@@ -496,13 +489,16 @@ p, dd, li { text-wrap: pretty; }
 
 /* ---------- phones: the redesigned spreads switch from pinned layouts to a column ---------- */
 @media (max-width: 800px), (max-aspect-ratio: 1/1) {
-  .escape, .dialogue, .respect, .honest, .joy, .problem { aspect-ratio: auto; }
+  .escape, .dialogue, .respect, .honest, .joy, .problem, .context { aspect-ratio: auto; }
+  .escape .t-title, .dialogue .t-title, .respect .t-title, .honest .t-title, .problem .t-title, .context .t-title { font-size: 13vw; }
+  .t-body { font-size: 16px; }
+  .t-block .hint { margin-top: 14px; }
 
   /* escape: title, text, then the bags in a 3-wide grid */
   .escape { padding: 28px 20px; }
-  .escape-title, .escape-body, .bags { position: static; width: auto; }
-  .escape-title { font-size: 17vw; line-height: 1; }
-  .escape-body { font-size: 16px; margin: 16px 0 24px; }
+  .escape-copy, .bags { position: static; width: auto; }
+  .escape-copy { margin-bottom: 24px; }
+  .escape-copy .t-title { margin-bottom: 14px; }
   .bags { gap: 10px; }
   .bag { width: calc(33.3% - 7px); height: auto; aspect-ratio: 3 / 4; }
   .bag .tag { font-size: 9px; padding: 4px; }
@@ -510,7 +506,8 @@ p, dd, li { text-wrap: pretty; }
   .specimen { position: fixed; inset: auto 12px 12px; max-height: 80vh; overflow: auto; grid-template-columns: 1fr; gap: 12px; padding: 20px; }
   .specimen img { max-height: 40vh; }
   .specimen h3 { font-size: 24px; margin-bottom: 8px; }
-  .specimen p { font-size: 15px; }
+  .specimen-rows dt { font-size: 11px; margin-top: 12px; }
+  .specimen-rows dd, .specimen-lesson { font-size: 15px; }
   .specimen-close { font-size: 30px; right: 12px; top: 6px; }
 
   /* dialogue: the photo behind everything, chat window full width */
@@ -523,26 +520,23 @@ p, dd, li { text-wrap: pretty; }
   .im-to, .im-log, .im-tools, .im-row textarea { padding: 4px 6px; }
   .im-icon { width: 10px; height: 10px; } .im-btns i { width: 14px; height: 14px; }
   .im-row button { padding: 0 10px; margin: 4px; }
-  .dialogue-title { font-size: 15vw; }
   .dialogue-shade { left: 0; top: 0; right: auto; bottom: auto; width: 100%; height: 45%; background: linear-gradient(rgba(0,0,0,.4), transparent); }
   .im-title { cursor: default; }
-  .dialogue-body { font-size: 17px; }
+  .dialogue-title, .dialogue-body { z-index: 1; }
 
   /* respect: the frosted photo, then the words underneath */
   .respect .stage { position: relative; aspect-ratio: 2.5 / 1; overflow: hidden; }
-  .respect-title, .respect-body { position: static; width: auto; padding: 0 20px; }
-  .respect-title { font-size: 13vw; margin-top: 20px; }
-  .respect-body { font-size: 16px; padding-bottom: 28px; margin-top: 12px; }
+  .respect-copy { position: static; width: auto; padding: 20px 20px 28px; }
+  .respect-copy .t-title { margin-bottom: 12px; }
 
   /* honest: words on the left, pencil standing on the right, label floats over the words */
   .honest { min-height: 470px; padding: 28px 110px 28px 20px; }
-  .honest-title, .honest-body, .honest-hint { position: static; width: auto; }
-  .honest-title { font-size: 13vw; }
-  .honest-body { font-size: 16px; margin: 12px 0; }
+  .honest-copy { position: static; width: auto; }
+  .honest-copy .t-title { margin-bottom: 12px; font-size: 10.5vw; }  /* long title: keep it clear of the pencil */
+  .honest-copy .t-body { max-width: none; }
   .pencil { left: auto; right: 44px; top: 24px; height: 420px; }
   .label-panel { left: 16px; right: 92px; width: auto; top: 24px !important; font-size: 14px; padding: 14px 16px; }
   .label-panel::after { right: auto; left: 100%; width: 30px; }
-  .honest-title { white-space: normal; }
 
   /* sparks joy: big words, text, then the smiskis in a loose row */
   .joy { padding: 24px 18px 22px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; }
@@ -550,7 +544,7 @@ p, dd, li { text-wrap: pretty; }
   .joy-sparks, .joy-joy, .joy-body { position: static; }
   .joy-sparks { font-size: 15vw; width: 100%; }
   .joy-joy { font-size: 26vw; width: 100%; justify-content: flex-end; margin: 4px 0 12px; }
-  .joy-body { width: 100%; font-size: 16px; margin-bottom: 16px; }
+  .joy-body { width: 100%; margin: 6px 0 16px; }
   .joy .smiski { position: relative; left: auto; top: auto; width: 31%; margin: 0 1% -2%; }
   .pull-cord { left: auto; right: 22px; top: 8px; width: 24px; height: 64px; }
   .pull-cord .knob { width: 12px; height: 18px; }
@@ -560,8 +554,13 @@ p, dd, li { text-wrap: pretty; }
   /* problem-solves: puzzle on top, words below */
   .puzzle { position: relative; height: auto; aspect-ratio: 2.5 / 1; display: block; }
   .problem-title, .problem-copy { position: static; width: auto; padding: 0 20px; }
-  .problem-title { font-size: 13vw; margin-top: 16px; }
+  .problem-title { margin-top: 16px; }
   .problem-copy { padding-bottom: 48px; margin-top: 12px; }
-  .problem-copy p { font-size: 16px; }
   .problem .reset { bottom: 16px; right: 20px; }
+
+  /* lives in its context: the photo on top (its own 2.5 : 1 box), then the words */
+  .context { padding: 40vw 20px 28px; }
+  .context .bg, .chips { inset: 0 0 auto 0; height: 40vw; }
+  .context-title, .context-body { position: static; width: auto; }
+  .context-title { margin: 20px 0 12px; }
 }

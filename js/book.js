@@ -4,6 +4,19 @@
      document.addEventListener('pageshow:curious', fn)
    ========================================================= */
 
+/* No widows: glue the last two words of every line of text together, so a word
+   never sits alone on the last line (works in every browser). */
+function noWidow(text) {
+  return String(text).replace(/\s+(\S+)\s*$/, '\u00A0$1');
+}
+document.querySelectorAll('.spread p, .spread h2, .spread h3, .spread dd, .spread li a').forEach(el => {
+  if (el.closest('.messy, .im')) return;   // the messy lines and the chat window are laid out by hand
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  let last = null, n;
+  while ((n = walk.nextNode())) if (n.nodeValue.trim()) last = n;
+  if (last && /\S\s+\S+\s*$/.test(last.nodeValue)) last.nodeValue = noWidow(last.nodeValue);
+});
+
 const Book = (() => {
   const book = document.getElementById('book');
   const spreads = [...book.querySelectorAll('.spread')];

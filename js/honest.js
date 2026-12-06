@@ -1,4 +1,4 @@
-/* 05 Is Honest: an honest label for an ordinary pencil.
+/* 05 Considers Every Hand It Touches: a label for every part of an ordinary pencil.
    Edit the words for each part here. */
 const PENCIL_PARTS = {
   eraser: {
@@ -34,7 +34,7 @@ const PENCIL_PARTS = {
 };
 
 (() => {
-  const page = document.getElementById('honest');
+  const page = document.getElementById('hands');
   const svg = document.getElementById('pencil');
   const panel = document.getElementById('labelPanel');
   const $ = id => document.getElementById(id);
@@ -47,9 +47,9 @@ const PENCIL_PARTS = {
     if (current !== name) {
       current = name;
       $('labelTitle').textContent = p.title;
-      $('labelWhat').textContent = p.what;
-      $('labelWhere').textContent = p.where;
-      $('labelHands').textContent = p.hands;
+      $('labelWhat').textContent = noWidow(p.what);
+      $('labelWhere').textContent = noWidow(p.where);
+      $('labelHands').textContent = noWidow(p.hands);
     }
     // line the label up with the part of the pencil you're on
     const box = page.getBoundingClientRect(), r = g.querySelector('.veil').getBoundingClientRect();

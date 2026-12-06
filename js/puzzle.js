@@ -16,8 +16,8 @@ const PUZZLE = {
   const { cols, rows } = PUZZLE;
 
   // the framed photo on the left page
-  const fw = 420, fh = fw * PUZZLE.imageH / PUZZLE.imageW;
-  const fx = 35, fy = 134;
+  const fw = 360, fh = fw * PUZZLE.imageH / PUZZLE.imageW;
+  const fx = 35, fy = 162;   // sits one gap below the title
   const pw = fw / cols, ph = fh / rows;
   const K = Math.min(pw, ph);
 

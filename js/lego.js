@@ -42,10 +42,6 @@
   // ---------- tray ----------
   svgEl('rect', { x: 0, y: 0, width: 1000, height: 400, fill: '#fff' }, svg);
   const tray = svgEl('rect', { x: 0, y: 0, width: TRAY_W, height: 400, class: 'tray', fill: '#f6f5f2' }, svg);
-  const title = svgEl('text', { x: 24, y: 46, 'font-size': 26, 'font-weight': 700, 'font-family': 'Helvetica Neue, Helvetica, Arial, sans-serif' }, svg);
-  title.textContent = 'YOUR TURN';
-  const sub = svgEl('text', { x: 24, y: 66, 'font-size': 12, fill: '#444', 'font-family': 'Helvetica Neue, Helvetica, Arial, sans-serif' }, svg);
-  sub.textContent = 'Build your own iteration.';
   ['Drop a brick back here to remove it.'].forEach((line, i) => {
     const t = svgEl('text', { x: 24, y: 384 + i * 13, 'font-size': 10.5, fill: '#777', 'font-family': 'Helvetica Neue, Helvetica, Arial, sans-serif' }, svg);
     t.textContent = line;
@@ -59,7 +55,7 @@
 
   const swatchLayer = svgEl('g', {}, svg);
   COLORS.forEach((c, i) => {
-    const s = svgEl('circle', { cx: 33 + i * 26, cy: 94, r: 9, fill: c, stroke: c === '#f1f1ef' ? '#ccc' : 'none', class: 'swatch' + (i === 0 ? ' on' : '') }, swatchLayer);
+    const s = svgEl('circle', { cx: 33 + i * 26, cy: 44, r: 9, fill: c, stroke: c === '#f1f1ef' ? '#ccc' : 'none', class: 'swatch' + (i === 0 ? ' on' : '') }, swatchLayer);
     s.addEventListener('click', () => {
       color = c;
       swatchLayer.querySelectorAll('.swatch').forEach(x => x.classList.toggle('on', x === s));
@@ -68,10 +64,10 @@
   });
 
   const TRAY_SPOTS = [
-    ['b1', 24, 140], ['b2', 64, 140], ['b4', 126, 140],
-    ['b3', 24, 192], ['b6', 104, 192],
-    ['arch', 24, 244], ['slope', 104, 244], ['p2', 184, 260],
-    ['window', 24, 282], ['p4', 104, 316]
+    ['b1', 24, 96], ['b2', 64, 96], ['b4', 126, 96],
+    ['b3', 24, 152], ['b6', 104, 152],
+    ['arch', 24, 210], ['slope', 104, 210], ['p2', 184, 226],
+    ['window', 24, 256], ['p4', 104, 296]
   ];
   const trayLayer = svgEl('g', {}, svg);
   function drawTray() {

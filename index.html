@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Good Design</title>
 <meta name="description" content="Ten principles of good design: an interactive book by Emily Zhou.">
-<link rel="stylesheet" href="css/style.css?v=11">
+<link rel="stylesheet" href="css/style.css?v=17">
 </head>
 <body>
 
@@ -31,11 +31,11 @@
       <li><a href="#escape"><span>02</span>escapes the studio</a></li>
       <li><a href="#dialogue"><span>03</span>is a dialogue</a></li>
       <li><a href="#respect"><span>04</span>respects the user</a></li>
-      <li><a href="#honest"><span>05</span>is honest</a></li>
+      <li><a href="#hands"><span>05</span>considers every hand it touches</a></li>
       <li><a href="#joy"><span>06</span>sparks joy</a></li>
       <li><a href="#problem"><span>07</span>problem solves</a></li>
       <li><a href="#iterative"><span>08</span>is iterative</a></li>
-      <li><a href="#hands"><span>09</span>considers every hand it touches</a></li>
+      <li><a href="#context"><span>09</span>lives in its context</a></li>
       <li><a href="#messy"><span>10</span>is messy</a></li>
     </ol>
   </section>
@@ -56,13 +56,13 @@
         </svg>
       </button>
     </div>
-    <div class="copy" style="--x:55; --y:6; --w:40">
+    <div class="copy" style="--x:53.5; --y:3.5; --w:40">
       <div class="swap before">
         <h2 class="shout">I bet you want to know what happens when you push the button</h2>
       </div>
       <div class="swap after" aria-live="polite">
         <span class="num">01</span>
-        <h2 class="shout">Be curious</h2>
+        <h2 class="shout t-title">Be curious</h2>
         <p>Curiosity is rewarded (sometimes with confetti!!! and happy buttons :)). Curious design asks questions about the world as it is and the world as it could be. It investigates the user&rsquo;s unmet needs and desires, learning, always.</p>
         <p class="hint">Go on, push it again.</p>
       </div>
@@ -72,8 +72,10 @@
 
   <!-- ============ 02 ESCAPES THE STUDIO ============ -->
   <section class="spread escape" id="escape" data-title="Escapes the Studio">
-    <h2 class="escape-title">Escape<br>the<br>studio</h2>
-    <p class="escape-body">(Impossible, I know), but in all seriousness, step outside the bubble of design regularly. Live life and experience as much as possible. Collect. Document. Think. About history, music, movement, politics. Be in the world, engage the world, and THEN bring the breadth of knowledge and experience to the studio.</p>
+    <div class="t-block escape-copy">
+      <h2 class="t-title">Escape<br>the<br>studio</h2>
+      <p class="t-body">(Impossible, I know), but in all seriousness, step outside the bubble of design regularly. Live life and experience as much as possible. Collect. Document. Think. About history, music, movement, politics. Be in the world, engage the world, and THEN bring the breadth of knowledge and experience to the studio.</p>
+    </div>
     <!-- the little bags are made in js/escape.js from the list at the top of that file -->
     <div class="bags" id="bags"></div>
     <article class="specimen" id="specimen" aria-live="polite" hidden>
@@ -82,8 +84,12 @@
       <div>
         <p class="num" id="specimenNum"></p>
         <h3 id="specimenName"></h3>
-        <p class="specimen-from" id="specimenFrom"></p>
-        <p id="specimenStory"></p>
+        <dl class="specimen-rows">
+          <dt>What it is</dt><dd id="specimenWhat"></dd>
+          <dt>Where it came from</dt><dd id="specimenFrom"></dd>
+          <dt>Why I kept it</dt><dd id="specimenStory"></dd>
+        </dl>
+        <p class="specimen-lesson" id="specimenLesson"></p>
       </div>
     </article>
   </section>
@@ -117,8 +123,8 @@
       <div class="im-status" id="imStatus">Say hi! Your answers stay on your computer.</div>
     </div>
     <div class="dialogue-shade" aria-hidden="true"></div>
-    <h2 class="dialogue-title">Is a dialogue</h2>
-    <p class="dialogue-body">We are in relationship to the world, which means reciprocity is a requirement. Listen, hear, AND respond.</p>
+    <h2 class="t-title dialogue-title">Is a dialogue</h2>
+    <p class="t-body dialogue-body">We are in relationship to the world, which means reciprocity is a requirement. Listen, hear, AND respond.</p>
   </section>
 
   <!-- ============ 04 RESPECTS THE USER ============ -->
@@ -137,15 +143,19 @@
       <img class="photo sharp" src="images/respect.jpg" alt="" aria-hidden="true">
       <div class="frame" id="respectFrame" tabindex="0" aria-label="The person, framed. Hover or tap to see them clearly."></div>
     </div>
-    <h2 class="respect-title">Respects<br>the User</h2>
-    <p class="respect-body">Keep the end user in mind always. In the end, we are public servants. We need to treat them with the care and consideration they deserve because without them, what are we?</p>
+    <div class="t-block respect-copy">
+      <h2 class="t-title">Respects<br>the User</h2>
+      <p class="t-body">Keep the end user in mind always. In the end, we are public servants. We need to treat them with the care and consideration they deserve because without them, what are we?</p>
+    </div>
   </section>
 
-  <!-- ============ 05 IS HONEST ============ -->
-  <section class="spread honest" id="honest" data-title="Is Honest">
-    <h2 class="honest-title">Is honest</h2>
-    <p class="honest-body">The objects we design tell a story through their form, materials, and function. Good design is honest in its storytelling with nothing insincere or superfluous.</p>
-    <p class="honest-hint hint">Move down the pencil to read its label.</p>
+  <!-- ============ 05 CONSIDERS EVERY HAND IT TOUCHES ============ -->
+  <section class="spread honest" id="hands" data-title="Considers Every Hand It Touches">
+    <div class="t-block honest-copy">
+      <h2 class="t-title">Considers every hand it touches</h2>
+      <p class="t-body">The objects we design tell a story through their form, materials, and function. Good design is thoughtful of every piece of that story as it thinks about where it comes from and where it will go at the end of its life.</p>
+      <p class="hint">Move down the pencil to read its label.</p>
+    </div>
     <svg class="pencil" id="pencil" viewBox="0 0 30 545" role="img" aria-label="A yellow pencil, point up">
       <image href="images/pencil.png" x="0" y="0" width="30" height="545"/>
       <g class="part" data-part="graphite"><rect x="-60" y="0" width="150" height="18" fill="transparent"/><rect class="veil" x="0" y="0" width="30" height="18"/></g>
@@ -155,7 +165,7 @@
       <g class="part" data-part="eraser"><rect x="-60" y="524" width="150" height="21" fill="transparent"/><rect class="veil" x="0" y="524" width="30" height="21"/></g>
     </svg>
     <aside class="label-panel" id="labelPanel" aria-live="polite">
-      <p class="label-kicker">Honest label</p>
+      <p class="label-kicker">Every hand it touches</p>
       <h3 id="labelTitle"></h3>
       <dl>
         <dt>What it is</dt><dd id="labelWhat"></dd>
@@ -169,7 +179,7 @@
   <section class="spread joy" id="joy" data-title="Sparks Joy">
     <h2 class="joy-sparks">Sparks</h2>
     <h2 class="joy-joy" aria-label="Joy">J<span class="joy-o"><img src="images/smiski-lookout.png" alt=""></span>Y</h2>
-    <p class="joy-body">Great design sparks feelings of happiness, delight, and wonder. It doesn&rsquo;t just solve a problem, but it creates products/experiences that people cherish and want to hold onto. They have an enduring quality that inspires connection.</p>
+    <p class="t-body joy-body">Great design sparks feelings of happiness, delight, and wonder. It doesn&rsquo;t just solve a problem, but it creates products/experiences that people cherish and want to hold onto. They have an enduring quality that inspires connection.</p>
     <img class="smiski glowy s-dig" src="images/smiski-digsmiski.png" alt="A smiski digging with a shovel">
     <img class="smiski glowy s-cactus" src="images/smiski-cactus.png" alt="A smiski carrying a potted cactus">
     <img class="smiski glowy s-meditate" src="images/smiski-meditate.png" alt="A smiski meditating">
@@ -185,9 +195,9 @@
   <!-- ============ 07 PROBLEM-SOLVES ============ -->
   <section class="spread problem" id="problem" data-title="Problem Solves">
     <svg class="puzzle" id="puzzle" viewBox="0 0 1000 400" aria-label="A jigsaw puzzle of a dog with pieces missing. Drag the loose pieces into the hole."></svg>
-    <h2 class="problem-title">Problem<br>solves</h2>
-    <div class="problem-copy">
-      <p>Every decision should be made with purpose and with clear intent to solve real problems for real users.</p>
+    <h2 class="t-title problem-title">Problem<br>solves</h2>
+    <div class="t-block problem-copy">
+      <p class="t-body">Every decision should be made with purpose and with clear intent to solve real problems for real users.</p>
       <p class="hint" id="puzzleHint">Time to apply your problem solving for a surprise.</p>
     </div>
     <div class="orbit" id="orbit" aria-hidden="true"></div>
@@ -204,36 +214,23 @@
     <div class="stage">
       <svg class="lego-svg" id="lego" viewBox="0 0 1000 400" aria-label="Lego builder. Drag bricks from the tray to build."></svg>
     </div>
+    <div class="t-block lego-copy">
+      <h2 class="t-title">Your turn</h2>
+      <p class="t-body">Build your own iteration.</p>
+    </div>
     <div class="lego-tools">
       <button class="link" id="legoClear" type="button">Clear</button>
       <button class="link" id="legoSave" type="button">Save as image</button>
     </div>
   </section>
 
-  <!-- ============ 09 CONSIDERS EVERY HAND IT TOUCHES ============ -->
-  <section class="spread hands" id="hands" data-title="Considers Every Hand">
-    <div class="copy" style="--x:3.5; --y:3; --w:27">
-      <span class="num">09</span>
-      <h2 class="shout">Considers every hand it touches</h2>
-      <!-- DRAFT description: rewrite in your own words -->
-      <p>Every object passes through many hands: the people who dig up its materials, shape it, sell it, use it, and someday throw it away. Good design considers all of them, not just the last.</p>
-      <p class="hint">Follow Tidepool around the circle.</p>
-    </div>
-    <div class="stage">
-      <div class="ring" id="ring">
-        <svg class="ring-line" viewBox="0 0 100 100" aria-hidden="true">
-          <circle cx="50" cy="50" r="38" fill="none" stroke="#111" stroke-width=".35" stroke-dasharray="1.2 1.2"/>
-        </svg>
-        <div class="ring-center"><strong>Tidepool</strong><span>A jewelry dish made from reclaimed automotive aluminum.</span></div>
-      </div>
-    </div>
-    <aside class="step-panel" id="stepPanel" aria-live="polite">
-      <img id="stepImg" alt="">
-      <p class="num" id="stepNum"></p>
-      <h3 id="stepTitle"></h3>
-      <p class="hands-line" id="stepHands"></p>
-      <p id="stepText"></p>
-    </aside>
+  <!-- ============ 09 LIVES IN ITS CONTEXT ============ -->
+  <section class="spread context" id="context" data-title="Lives in Its Context">
+    <img class="bg" src="images/context-bg.jpg" alt="A hand held up against a red canyon wall below ancient rock carvings of handprints. Circles of the photo are scattered across the page.">
+    <!-- the little circles are made in js/context.js; hover one and it lifts off the page -->
+    <div class="chips" id="chips" aria-hidden="true"></div>
+    <h2 class="t-title context-title">Lives<br>in its<br>context</h2>
+    <p class="t-body context-body">Our designs must relate to the greater context of our surroundings. We are a part of an ecosystem, and we must consider the physical, cultural, and emotional landscape of our designs.</p>
   </section>
 
   <!-- ============ 10 IS MESSY ============ -->
@@ -263,7 +260,7 @@
   <!-- ============ BACK COVER ============ -->
   <section class="spread back" id="end" data-title="The End">
     <div class="back-inner">
-      <p class="shout">Good design is curious, escapes the studio, is a dialogue, respects the user, is honest, sparks joy, problem solves, is iterative, considers every hand it touches, and is messy.</p>
+      <p class="shout">Good design is curious, escapes the studio, is a dialogue, respects the user, considers every hand it touches, sparks joy, problem solves, is iterative, lives in its context, and is messy.</p>
       <a class="link" href="#cover">Back to the beginning &#8634;</a>
     </div>
   </section>
@@ -279,17 +276,17 @@
 
 <canvas id="confetti" aria-hidden="true"></canvas>
 
-<script src="js/book.js?v=11"></script>
-<script src="js/curious.js?v=11"></script>
-<script src="js/escape.js?v=11"></script>
-<script src="js/dialogue.js?v=11"></script>
-<script src="js/respect.js?v=11"></script>
-<script src="js/honest.js?v=11"></script>
-<script src="js/joy.js?v=11"></script>
-<script src="js/puzzle.js?v=11"></script>
-<script src="js/iterative.js?v=11"></script>
-<script src="js/lego.js?v=11"></script>
-<script src="js/hands.js?v=11"></script>
-<script src="js/messy.js?v=11"></script>
+<script src="js/book.js?v=17"></script>
+<script src="js/curious.js?v=17"></script>
+<script src="js/escape.js?v=17"></script>
+<script src="js/dialogue.js?v=17"></script>
+<script src="js/respect.js?v=17"></script>
+<script src="js/honest.js?v=17"></script>
+<script src="js/joy.js?v=17"></script>
+<script src="js/puzzle.js?v=17"></script>
+<script src="js/iterative.js?v=17"></script>
+<script src="js/lego.js?v=17"></script>
+<script src="js/context.js?v=17"></script>
+<script src="js/messy.js?v=17"></script>
 </body>
 </html>
