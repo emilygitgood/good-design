@@ -34,35 +34,46 @@ const PENCIL_PARTS = {
 };
 
 (() => {
+  const page = document.getElementById('honest');
   const svg = document.getElementById('pencil');
   const panel = document.getElementById('labelPanel');
   const $ = id => document.getElementById(id);
-  let hideTimer;
+  let hideTimer, current;
 
-  function open(name) {
-    const p = PENCIL_PARTS[name];
+  function open(g) {
+    const name = g.dataset.part, p = PENCIL_PARTS[name];
     if (!p) return;
     clearTimeout(hideTimer);
-    $('labelTitle').textContent = p.title;
-    $('labelWhat').textContent = p.what;
-    $('labelWhere').textContent = p.where;
-    $('labelHands').textContent = p.hands;
+    if (current !== name) {
+      current = name;
+      $('labelTitle').textContent = p.title;
+      $('labelWhat').textContent = p.what;
+      $('labelWhere').textContent = p.where;
+      $('labelHands').textContent = p.hands;
+    }
+    // line the label up with the part of the pencil you're on
+    const box = page.getBoundingClientRect(), r = g.querySelector('path, rect:not([fill=transparent])').getBoundingClientRect();
+    const mid = r.top + r.height / 2 - box.top;
+    const h = panel.offsetHeight;
+    const top = Math.max(box.height * .03, Math.min(box.height * .97 - h, mid - h / 2));
+    panel.style.setProperty('--py', top + 'px');
+    panel.style.setProperty('--ay', (mid - top) + 'px');
     panel.classList.add('open');
     svg.classList.add('hovering');
-    svg.querySelectorAll('.part').forEach(g => g.classList.toggle('on', g.dataset.part === name));
+    svg.querySelectorAll('.part').forEach(x => x.classList.toggle('on', x === g));
   }
   function close() {
     hideTimer = setTimeout(() => {
       panel.classList.remove('open');
       svg.classList.remove('hovering');
-      svg.querySelectorAll('.part').forEach(g => g.classList.remove('on'));
+      svg.querySelectorAll('.part').forEach(x => x.classList.remove('on'));
     }, 900);
   }
   svg.querySelectorAll('.part').forEach(g => {
     g.setAttribute('tabindex', '0');
-    g.addEventListener('pointerenter', () => open(g.dataset.part));
-    g.addEventListener('click', () => open(g.dataset.part));
-    g.addEventListener('focus', () => open(g.dataset.part));
+    g.addEventListener('pointerenter', () => open(g));
+    g.addEventListener('click', () => open(g));
+    g.addEventListener('focus', () => open(g));
   });
   svg.addEventListener('pointerleave', close);
   panel.addEventListener('pointerenter', () => clearTimeout(hideTimer));

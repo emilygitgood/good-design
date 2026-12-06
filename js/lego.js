@@ -46,8 +46,10 @@
   title.textContent = 'YOUR TURN';
   const sub = svgEl('text', { x: 24, y: 66, 'font-size': 12, fill: '#444', 'font-family': 'Helvetica Neue, Helvetica, Arial, sans-serif' }, svg);
   sub.textContent = 'Build your own iteration.';
-  const help = svgEl('text', { x: 24, y: 384, 'font-size': 10, fill: '#777', 'font-family': 'Helvetica Neue, Helvetica, Arial, sans-serif' }, svg);
-  help.textContent = 'Drop a brick back here to remove it · double-click to flip';
+  ['Drop a brick back here to remove it.', 'Double-click a brick to flip it.'].forEach((line, i) => {
+    const t = svgEl('text', { x: 24, y: 378 + i * 13, 'font-size': 10.5, fill: '#777', 'font-family': 'Helvetica Neue, Helvetica, Arial, sans-serif' }, svg);
+    t.textContent = line;
+  });
 
   // a dotted baseplate to build on
   const defs = svgEl('defs', {}, svg);
@@ -69,7 +71,7 @@
     ['b1', 24, 140], ['b2', 64, 140], ['b4', 126, 140],
     ['b3', 24, 192], ['b6', 104, 192],
     ['arch', 24, 244], ['slope', 104, 244], ['p2', 184, 260],
-    ['window', 24, 296], ['p4', 104, 316]
+    ['window', 24, 282], ['p4', 104, 316]
   ];
   const trayLayer = svgEl('g', {}, svg);
   function drawTray() {
@@ -99,8 +101,13 @@
     const b = { type, c, x, y, flip, g };
     bricks.push(b);
     place(b);
-    g.addEventListener('pointerdown', e => startDrag(b, e));
-    g.addEventListener('dblclick', () => { b.flip = !b.flip; place(b); });
+    // double-click to flip (watched for by hand: the browser's own double-click gets lost while dragging)
+    g.addEventListener('pointerdown', e => {
+      const now = performance.now();
+      if (now - (b.lastDown || 0) < 380) { b.flip = !b.flip; place(b); b.lastDown = 0; e.preventDefault(); return; }
+      b.lastDown = now;
+      startDrag(b, e);
+    });
     return b;
   }
 
@@ -109,12 +116,20 @@
     bricks.splice(bricks.indexOf(b), 1);
   }
 
+  // would brick b, moved to height y, overlap any other brick?
+  function collides(b, y) {
+    const w = SHAPES[b.type].w * U, h = SHAPES[b.type].h;
+    return bricks.some(o => o !== b &&
+      b.x < o.x + SHAPES[o.type].w * U && b.x + w > o.x &&
+      y < o.y + SHAPES[o.type].h && y + h > o.y);
+  }
+
   function startDrag(b, e) {
     e.preventDefault();
     const pt = svgPoint(svg, e);
     const off = { x: pt.x - b.x, y: pt.y - b.y };
     const w = SHAPES[b.type].w * U;
-    bricksLayer.appendChild(b.g);
+    if (bricksLayer.lastChild !== b.g) bricksLayer.appendChild(b.g);
     b.g.classList.add('dragging');
     svg.setPointerCapture(e.pointerId);
 
@@ -136,7 +151,20 @@
       if (b.x + w / 2 < TRAY_W) { removeBrick(b); return; }
       // snap to the stud grid
       b.x = Math.max(260, Math.min(1000 - w, Math.round(b.x / U) * U));
-      b.y = Math.max(8, Math.min(400 - SHAPES[b.type].h, Math.round(b.y / STEP) * STEP));
+      const h = SHAPES[b.type].h;
+      b.y = Math.max(8, Math.min(400 - h, Math.round(b.y / STEP) * STEP));
+      // click onto a neighbouring brick: sit on top of it or tuck underneath it
+      let best = null, bestD = 16;
+      bricks.forEach(o => {
+        if (o === b) return;
+        const ow = SHAPES[o.type].w * U, oh = SHAPES[o.type].h;
+        if (b.x + w <= o.x || b.x >= o.x + ow) return;   // no horizontal overlap
+        [o.y - h, o.y + oh].forEach(y => {
+          const d = Math.abs(y - b.y);
+          if (d < bestD && !collides(b, y)) { bestD = d; best = y; }
+        });
+      });
+      if (best !== null) b.y = Math.max(8, Math.min(400 - h, best));
       place(b);
     };
     svg.addEventListener('pointermove', move);
