@@ -77,6 +77,9 @@ const Book = (() => {
 
     busy = true;
     shield.style.display = 'block';
+    // only the two pages in this turn stay drawn: anything kept ready behind them would show
+    // through the empty half of a one-page cover (like Messy peeking out behind The End)
+    spreads.forEach(s => { if (s !== from && s !== to) s.classList.remove('is-near'); });
     let mover;
     // opening the front cover: the first spread fades in under it (and back out when it closes)
     const fade = forward ? (from.classList.contains('single') && from.classList.contains('right') ? to : null)

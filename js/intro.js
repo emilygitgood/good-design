@@ -28,7 +28,9 @@
   const HAND = [[-8, 192], [27, 192], [27, 213], [30, 220], [37, 223], [46, 229], [48, 240], [47, 252], [-8, 268]];
   const WRIST = [18, 260];
   // Millie, from the top of her ear down to where her feet meet the ground
-  const DOG = { x: 434, y: 424, w: 164, h: 113 };   // stops just above the ground line, so the ground stays put when she hops
+  // the still Millie in millie.svg is hidden (this box), and the walking one is millie-walk.svg, placed at WALK
+  const DOG = { x: 434, y: 424, w: 164, h: 113 };   // stops just above the ground line, so the ground stays put
+  const WALK = { x: 442.6, y: 427.9, w: 144, h: 113.1 };   // her feet land on the ground line
 
   // a handwritten word from a bigger drawing, cropped to just that word
   function word(svg, viewBox) {
@@ -61,20 +63,20 @@
       load('images/intro/medraw.svg', 'me'),
       load('images/intro/millie.svg', 'dog'),
       load('images/intro/lets-go.svg', 'go'),
-      load('images/intro/hi-content-cover.svg', 'hi')
-    ]).then(([me, dog, go, hi]) => {
+      load('images/intro/hi-content-cover.svg', 'hi'),
+      load('images/intro/millie-walk.svg', 'walk')
+    ]).then(([me, dog, go, hi, walk]) => {
       const fig = wavingFigure(me, 'introMe', 0);
       // Millie: hidden from the still drawing, and drawn again on her own so she can walk
       fig.defs.querySelector('mask').appendChild(el('rect', { x: DOG.x, y: DOG.y, width: DOG.w, height: DOG.h, fill: '#000' }));
-      fig.defs.appendChild(el('clipPath', { id: 'introDog' }, [el('rect', { x: DOG.x, y: DOG.y, width: DOG.w, height: DOG.h })]));
       fig.body.append(...children(dog));
       // keep the <style> of each file so its colours still apply
-      const styles = [me, dog, go].flatMap(s => [...s.querySelectorAll('style')].map(n => n.cloneNode(true)));
+      const styles = [me, dog, go, walk].flatMap(s => [...s.querySelectorAll('style')].map(n => n.cloneNode(true)));
       const svg = el('svg', { viewBox: '0 0 1229.45 572.34', class: 'art-svg' }, [
         ...styles, fig.defs, fig.body, fig.hand,
-        el('g', { class: 'dog', style: `transform-origin:${DOG.x + DOG.w / 2}px ${DOG.y + DOG.h}px` }, [
-          el('g', { class: 'dog-bob', style: `transform-origin:${DOG.x + DOG.w / 2}px ${DOG.y + DOG.h}px` }, [
-            el('g', { 'clip-path': 'url(#introDog)' }, children(dog))
+        el('g', { class: 'dog', style: `transform-origin:${WALK.x + WALK.w / 2}px ${WALK.y + WALK.h}px` }, [
+          el('g', { class: 'dog-bob', style: `transform-origin:${WALK.x + WALK.w / 2}px ${WALK.y + WALK.h}px` }, [
+            (() => { walk.setAttribute('x', WALK.x); walk.setAttribute('y', WALK.y); walk.setAttribute('width', WALK.w); walk.setAttribute('height', WALK.h); walk.setAttribute('overflow', 'visible'); return walk; })()
           ])
         ]),
         el('g', { class: 'bubble', style: 'transform-origin:612px 482px' }, children(go))
