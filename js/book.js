@@ -40,7 +40,9 @@ const Book = (() => {
 
   function announce(i) {
     const s = spreads[i];
-    spreads.forEach((sp, k) => sp.classList.toggle('is-near', !stacked() && Math.abs(k - i) === 1));
+    // (not behind a one-page cover: its empty half would show them)
+    const single = s.classList.contains('single');
+    spreads.forEach((sp, k) => sp.classList.toggle('is-near', !stacked() && !single && Math.abs(k - i) === 1));
     label.textContent = `${i + 1} / ${spreads.length} · ${s.dataset.title}`;
     prevBtn.disabled = i === 0;
     nextBtn.disabled = i === spreads.length - 1;
@@ -76,6 +78,14 @@ const Book = (() => {
     busy = true;
     shield.style.display = 'block';
     let mover;
+    // opening the front cover: the first spread fades in under it (and back out when it closes)
+    const fade = forward ? (from.classList.contains('single') && from.classList.contains('right') ? to : null)
+                         : (to.classList.contains('single') && to.classList.contains('right') ? from : null);
+    if (fade) {
+      fade.classList.add('fading');
+      if (forward) fade.classList.add('ghost');
+      requestAnimationFrame(() => requestAnimationFrame(() => fade.classList.toggle('ghost', !forward)));
+    }
     if (forward) {
       // the current page lifts off to the left, revealing the next one underneath
       to.classList.add('is-under');
@@ -94,7 +104,7 @@ const Book = (() => {
 
     const done = () => {
       mover.removeEventListener('transitionend', onEnd);
-      spreads.forEach(s => s.classList.remove('is-current', 'is-under', 'is-turning', 'turned'));
+      spreads.forEach(s => s.classList.remove('is-current', 'is-under', 'is-turning', 'turned', 'fading', 'ghost'));
       to.classList.add('is-current');
       busy = false;
       shield.style.display = '';

@@ -53,68 +53,85 @@ const LEGO_BOXES = [
     const gone = new Uint8Array(N);
     for (let k = 0; k < N; k++) if (near[k] && !m[k]) { d[k * 4 + 3] = 0; gone[k] = 1; }
 
-    // the white lego windows are almost the same white as the paper, so fill in anything a
-    // model's outline closes around: inside each box, paint outward from the edges, and
-    // whatever the paint can't reach is part of the lego
-    LEGO_BOXES.forEach(([l, t, r, b]) => {
-      const w = r - l, h = b - t, wall = new Uint8Array(w * h), seen = new Uint8Array(w * h);
-      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-        const k = (t + y) * W + l + x;
-        if (gone[k]) continue;
-        if (Math.min(d[k * 4], d[k * 4 + 1], d[k * 4 + 2]) < 247) {
-          // thicken outlines by a pixel so tiny gaps in the faint grey edges still hold
-          for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
-            const xx = x + dx, yy = y + dy;
-            if (xx >= 0 && yy >= 0 && xx < w && yy < h) wall[yy * w + xx] = 1;
+    // Each model becomes one solid silhouette: everything that isn't paper (the faint grey
+    // edges of the white windows too), with any holes it closes around filled in. The lifted
+    // piece is exactly that shape, and a slightly bigger white patch covers the spot it left.
+    const box2d = (w, h) => {
+      const grow = (a, r, keep) => {        // keep='any' grows a shape, 'all' shrinks it
+        let cur = a;
+        for (const horiz of [true, false]) {
+          const out = new Uint8Array(w * h);
+          for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+            let hit = keep === 'all' ? 1 : 0;
+            for (let s = -r; s <= r; s++) {
+              const xx = horiz ? x + s : x, yy = horiz ? y : y + s;
+              const v = xx < 0 || yy < 0 || xx >= w || yy >= h ? (keep === 'all' ? 1 : 0) : cur[yy * w + xx];
+              if (keep === 'all' && !v) { hit = 0; break; }
+              if (keep === 'any' && v) { hit = 1; break; }
+            }
+            out[y * w + x] = hit;
           }
+          cur = out;
         }
+        return cur;
+      };
+      return grow;
+    };
+    const pieceData = ctx.createImageData(W, H), pd = pieceData.data;
+    const patchData = ctx.createImageData(W, H), qd = patchData.data;
+    LEGO_BOXES.forEach(([l, t, r, b]) => {
+      const w = r - l, h = b - t, n = w * h, grow = box2d(w, h);
+      const at = i => (t + Math.floor(i / w)) * W + l + (i % w);
+      const s0 = new Uint8Array(n);
+      for (let i = 0; i < n; i++) {
+        const k = at(i);
+        s0[i] = !gone[k] && Math.min(d[k * 4], d[k * 4 + 1], d[k * 4 + 2]) < 246 ? 1 : 0;
       }
-      const stack = [];
-      for (let x = 0; x < w; x++) stack.push(x, (h - 1) * w + x);
-      for (let y = 0; y < h; y++) stack.push(y * w, y * w + w - 1);
-      while (stack.length) {
-        const i = stack.pop();
-        if (seen[i] || wall[i]) continue;
-        seen[i] = 1;
+      // close small gaps, then fill whatever the outline surrounds
+      const thick = grow(s0, 2, 'any'), outside = new Uint8Array(n), st = [];
+      for (let x = 0; x < w; x++) st.push(x, (h - 1) * w + x);
+      for (let y = 0; y < h; y++) st.push(y * w, y * w + w - 1);
+      while (st.length) {
+        const i = st.pop();
+        if (outside[i] || thick[i]) continue;
+        outside[i] = 1;
         const x = i % w;
-        if (x > 0) stack.push(i - 1);
-        if (x < w - 1) stack.push(i + 1);
-        if (i >= w) stack.push(i - w);
-        if (i < w * (h - 1)) stack.push(i + w);
+        if (x > 0) st.push(i - 1);
+        if (x < w - 1) st.push(i + 1);
+        if (i >= w) st.push(i - w);
+        if (i < n - w) st.push(i + w);
       }
-      // fill each enclosed pocket (not the outlines themselves), skipping tiny specks
-      for (let i0 = 0; i0 < w * h; i0++) {
-        if (seen[i0] || wall[i0]) continue;
-        const pocket = [], st = [i0];
-        seen[i0] = 1;
-        while (st.length) {
-          const i = st.pop(); pocket.push(i);
+      const inside = new Uint8Array(n);
+      for (let i = 0; i < n; i++) inside[i] = outside[i] ? 0 : 1;
+      const shape = grow(inside, 2, 'all');
+      for (let i = 0; i < n; i++) if (s0[i] && thick[i] && !outside[i]) shape[i] = 1;
+      // drop loose specks: keep only pieces of the shape bigger than 80 pixels
+      const seen = new Uint8Array(n);
+      for (let i0 = 0; i0 < n; i0++) {
+        if (seen[i0] || !shape[i0]) continue;
+        const part = [], q = [i0]; seen[i0] = 1;
+        while (q.length) {
+          const i = q.pop(); part.push(i);
           const x = i % w;
           for (const j of [x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1, i - w, i + w]) {
-            if (j < 0 || j >= w * h || seen[j] || wall[j]) continue;
-            seen[j] = 1; st.push(j);
+            if (j < 0 || j >= n || seen[j] || !shape[j]) continue;
+            seen[j] = 1; q.push(j);
           }
         }
-        if (pocket.length < 40) continue;
-        pocket.forEach(i => {
-          const k = (t + Math.floor(i / w)) * W + l + (i % w);
-          if (!gone[k]) d[k * 4 + 3] = 255;
-        });
-        // and the outline pixels around the pocket, so the window has its edge
-        pocket.forEach(i => {
-          const x = i % w;
-          for (const j of [i - 1, i + 1, i - w, i + w, i - w - 1, i - w + 1, i + w - 1, i + w + 1]) {
-            if (j < 0 || j >= w * h || !wall[j] || Math.abs((j % w) - x) > 1) continue;
-            const k = (t + Math.floor(j / w)) * W + l + (j % w);
-            if (!gone[k]) d[k * 4 + 3] = Math.max(d[k * 4 + 3], 200);
-          }
-        });
+        if (part.length < 80) part.forEach(i => { shape[i] = 0; });
+      }
+      const cover = grow(shape, 3, 'any');
+      for (let i = 0; i < n; i++) {
+        const k = at(i) * 4;
+        if (shape[i]) { pd[k] = d[k]; pd[k + 1] = d[k + 1]; pd[k + 2] = d[k + 2]; pd[k + 3] = 255; }
+        if (cover[i]) { qd[k] = qd[k + 1] = qd[k + 2] = 255; qd[k + 3] = 255; }
       }
     });
-    ctx.putImageData(px, 0, 0);
-    const cut = c.toDataURL('image/png');
+    const toURL = data => { ctx.clearRect(0, 0, W, H); ctx.putImageData(data, 0, 0); return c.toDataURL('image/png'); };
+    const cut = toURL(pieceData), patch = toURL(patchData);
     window.__cutMs = performance.now() - T0;
     wrap.style.setProperty('--cut', `url(${cut})`);
+    wrap.style.setProperty('--patch', `url(${patch})`);
     wrap.classList.add('cut');
   };
   src.src = 'images/iterative.jpg';

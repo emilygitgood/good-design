@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Good Design</title>
 <meta name="description" content="Ten principles of good design: an interactive book by Emily Zhou.">
-<link rel="stylesheet" href="css/style.css?v=28">
+<link rel="stylesheet" href="css/style.css?v=32">
 </head>
 <body>
 
@@ -18,15 +18,48 @@
 
 <main class="book" id="book">
 
-  <!-- ============ COVER + CONTENTS ============ -->
-  <section class="spread cover" id="cover" data-title="Cover">
-    <div class="cover-left">
-      <h1>Good<br>design</h1>
-      <p class="cover-sub">An interactive book of ten principles.</p>
-      <p class="cover-name">Emily Zhou</p>
-      <p class="cover-hint">Pick a principle, or turn the page &rarr;</p>
+  <!-- ============ FRONT COVER (one page, on the right) ============ -->
+  <section class="spread single right wheel-cover" id="cover" data-title="Cover">
+    <div class="page">
+      <div class="cover-head">
+        <h1>Good<br>design</h1>
+        <p>Ten principles, by Emily Zhou</p>
+      </div>
+      <!-- the wheel is drawn by js/cover.js from this list. To change a picture, change its data-img.
+           data-bg is the color behind the picture; data-fit can be "contain" to show the whole picture. -->
+      <ol class="wheel-list" id="wheelList">
+        <li><a href="#curious" data-img="images/bigred.png" data-bg="#f3efe8">is curious</a></li>
+        <li><a href="#escape" data-img="images/escape/postcard.png" data-bg="#e9e2d3">escapes the studio</a></li>
+        <li><a href="#dialogue" data-img="images/dialogue-bg.jpg">is a dialogue</a></li>
+        <li><a href="#respect" data-img="images/respect.jpg">respects the user</a></li>
+        <li><a href="#hands" data-img="images/pencil-side.png" data-bg="#f2c230" data-pattern="pencils">considers every hand it touches</a></li>
+        <li><a href="#joy" data-img="images/smiski-lookout.png" data-bg="#cfe8a4">sparks joy</a></li>
+        <li><a href="#problem" data-img="images/dog.jpg">problem solves</a></li>
+        <li><a href="#iterative" data-img="images/iterative.jpg">is iterative</a></li>
+        <li><a href="#context" data-img="images/context-bg.jpg">lives in its context</a></li>
+        <li><a href="#messy" data-img="images/mess.jpg">is messy</a></li>
+      </ol>
+      <div class="wheel" id="wheel" role="group" aria-label="A paper wheel. Spin it to peek at each principle."></div>
+      <div class="wheel-caption" aria-live="polite">
+        <span class="num" id="wheelNum">01</span>
+        <a class="wheel-name" id="wheelName" href="#curious">is curious</a>
+        <p class="hint">Spin the wheel to peek at each principle.</p>
+      </div>
+      <a class="link cover-open" href="#intro">Open the book &rarr;</a>
     </div>
-    <ol class="cover-list">
+  </section>
+
+  <!-- ============ INTRO + CONTENTS ============ -->
+  <!-- the drawings come from images/intro/ (js/intro.js adds them and makes them move) -->
+  <section class="spread intro" id="intro" data-title="Hello!">
+    <div class="intro-art" id="introArt" aria-hidden="true"></div>
+    <h2 class="intro-hi"><span class="sr-only">Hi! I&rsquo;m Emily!!</span><span class="hand-word" id="introHi" aria-hidden="true"></span></h2>
+    <div class="intro-text">
+      <p>I am a curious multidisciplinary designer inspired by people, nature, play, &amp; lifelong learning! I&rsquo;m interested in people and creating moments/ experiences of joy and delight. I created this book as a guideline for who I am and who I&rsquo;m becoming as a designer.</p>
+      <p>The ideas and concerns that shaped my approach to these principles are rooted in my love for the world and people. I find that a lot of people feel cynical about the world around them (which makes sense given the state of the world and the environment), but my goal is to create moments of joy and connection for people to remind them of the delight that exists. I feel lucky to be here, and I hope you enjoy this book of 10 design principles!</p>
+    </div>
+    <h2 class="intro-contents-title"><span class="sr-only">Contents</span><span class="hand-word" id="introContents" aria-hidden="true"></span></h2>
+    <ol class="intro-list">
       <li><a href="#curious"><span>01</span>is curious</a></li>
       <li><a href="#escape"><span>02</span>escapes the studio</a></li>
       <li><a href="#dialogue"><span>03</span>is a dialogue</a></li>
@@ -38,6 +71,7 @@
       <li><a href="#context"><span>09</span>lives in its context</a></li>
       <li><a href="#messy"><span>10</span>is messy</a></li>
     </ol>
+    <a class="intro-go" id="introGo" href="#curious" aria-label="Let's go! Turn to the first principle"></a>
   </section>
 
   <!-- ============ 01 IS CURIOUS ============ -->
@@ -67,6 +101,8 @@
         <p class="hint">Go on, push it again.</p>
       </div>
     </div>
+    <!-- PHOTO CREDIT: write where the picture came from between the <p> tags -->
+    <p class="credit" style="left:var(--edge); bottom:1.4cqw">Photo: [add source]</p>
     <button class="link reset curious-reset" id="curiousReset" type="button">Start over &#8635;</button>
   </section>
 
@@ -123,6 +159,8 @@
       <div class="im-status" id="imStatus">Say hi! Your answers stay on your computer.</div>
     </div>
     <div class="dialogue-shade" aria-hidden="true"></div>
+    <!-- PHOTO CREDIT: write where the picture came from between the <p> tags -->
+    <p class="credit light" style="right:1.4cqw; bottom:1.2cqw">Photo: [add source]</p>
     <h2 class="t-title dialogue-title">Is a dialogue</h2>
     <p class="t-body dialogue-body">We are in relationship to the world, which means reciprocity is a requirement. Listen, hear, AND respond.</p>
   </section>
@@ -164,6 +202,8 @@
       <g class="part" data-part="ferrule"><rect x="-60" y="487" width="150" height="37" fill="transparent"/><rect class="veil" x="0" y="487" width="30" height="37"/></g>
       <g class="part" data-part="eraser"><rect x="-60" y="524" width="150" height="21" fill="transparent"/><rect class="veil" x="0" y="524" width="30" height="21"/></g>
     </svg>
+    <!-- PHOTO CREDIT: write where the picture came from between the <p> tags -->
+    <p class="credit" style="left:var(--edge); bottom:1.4cqw">Photo: [add source]</p>
     <aside class="label-panel" id="labelPanel" aria-live="polite">
       <p class="label-kicker">Every hand it touches</p>
       <h3 id="labelTitle"></h3>
@@ -186,6 +226,8 @@
     <img class="smiski glowy s-butt" src="images/smiski-buttsmiski.png" alt="A smiski with its arms up">
     <img class="smiski glowy s-struggle" src="images/smiski-struugle.png" alt="A smiski stuck in a hoodie">
     <img class="smiski glowy s-skate" src="images/smiski-skate.png" alt="A smiski on a skateboard">
+    <!-- PHOTO CREDIT: write where the picture came from between the <p> tags -->
+    <p class="credit" style="right:1.4cqw; bottom:1.2cqw">Photo: [add source]</p>
     <button class="pull-cord" id="pullCord" aria-pressed="false" aria-label="Pull the cord to turn the lights off">
       <span class="cord"></span><span class="knob"></span>
     </button>
@@ -250,6 +292,8 @@
       </div>
       <h2 class="messy-word">MESSY</h2>
     </div>
+    <!-- PHOTO CREDIT: write where the picture came from between the <p> tags -->
+    <p class="credit" style="left:1.4cqw; top:1.2cqw">Photo: [add source]</p>
     <p class="sr-only">Pobody&rsquo;s nerfect. Take risks, make A LOT of mistakes, go back, spread out, go back again, and again. And MAKE A MESS. Draw on the page to add your own scribbles.</p>
     <div class="mess-tools" id="messTools">
       <div class="swatches" id="swatches"></div>
@@ -258,12 +302,26 @@
     </div>
   </section>
 
-  <!-- ============ BACK COVER ============ -->
-  <section class="spread back" id="end" data-title="The End">
-    <div class="back-inner">
-      <!-- each principle is filled with a picture from its spread (set in its style); hover to lift it, click to go back -->
-      <p class="end-list">Good design <a class="end-p" href="#curious" data-img="images/bigred.png" style="--bg:#e0262b; --size:120%">is curious</a>, <a class="end-p" href="#escape" data-img="images/escape/postcard.png">escapes the studio</a>, <a class="end-p" href="#dialogue" data-img="images/dialogue-bg.jpg">is a dialogue</a>, <a class="end-p" href="#respect" data-img="images/respect.jpg">respects the user</a>, <a class="end-p" href="#hands" data-img="images/pencil-side.png" style="--bg:#f2c230; --size:auto 34%; --repeat:repeat">considers every hand it touches</a>, <a class="end-p" href="#joy" data-img="images/smiski-buttsmiski.png" style="--bg:#cfe8a4; --size:90%">sparks joy</a>, <a class="end-p" href="#problem" data-img="images/dog.jpg">problem solves</a>, <a class="end-p" href="#iterative" data-img="linear-gradient(90deg,#d9262c 0 20%,#f5c518 0 40%,#2fa8e0 0 60%,#8cc63e 0 80%,#f58a1f 0)" style="--size:1.4em 100%; --repeat:repeat">is iterative</a>, <a class="end-p" href="#context" data-img="images/context-bg.jpg" style="--size:230%; --pos:8% 60%">lives in its context</a>, and <a class="end-p" href="#messy" data-img="images/mess.jpg">is messy</a>.</p>
-      <a class="link" href="#cover">Back to the beginning &#8634;</a>
+  <!-- ============ OUTRO ============ -->
+  <!-- the drawings come from images/outro/ (js/intro.js adds them and makes them move) -->
+  <section class="spread outro" id="outro" data-title="Bye bye!">
+    <div class="outro-art" id="outroArt" aria-hidden="true"></div>
+    <h2 class="sr-only">Bye bye!! :)</h2>
+    <div class="outro-text">
+      <p>Before I wrote this book, I had a crisis. Because I was scared of becoming a designer. I was scared of contributing to the mass consumption and waste that has permeated our modern culture and society. I think after writing this book of principles, it has reaffirmed my love for people, design, and the world.</p>
+      <p>These principles serve as a guideline for what it means for me to be a designer in practice. For me, it means designing thoughtfully, always designing people in mind (the user, the manufacturers, and the people who will be here when I am long gone). It means designing curiously and respectfully, always trying to learn and improve. It means designing for joy and mess! And it means designing in relationship to the world around me.</p>
+      <p>Thank you for reading and for being a part of my book! I hope you enjoyed!!</p>
+    </div>
+  </section>
+
+  <!-- ============ BACK COVER (one page, on the left) ============ -->
+  <section class="spread single left back" id="end" data-title="The End">
+    <div class="page">
+      <div class="back-inner">
+        <!-- each principle is filled with a picture from its spread (set in its style); hover to lift it, click to go back -->
+        <p class="end-list">Good design <a class="end-p" href="#curious" data-img="images/bigred.png" style="--bg:#e0262b; --size:120%">is curious</a>, <a class="end-p" href="#escape" data-img="images/escape/postcard.png">escapes the studio</a>, <a class="end-p" href="#dialogue" data-img="images/dialogue-bg.jpg">is a dialogue</a>, <a class="end-p" href="#respect" data-img="images/respect.jpg">respects the user</a>, <a class="end-p" href="#hands" data-img="images/pencil-side.png" style="--bg:#f2c230; --size:auto 34%; --repeat:repeat">considers every hand it touches</a>, <a class="end-p" href="#joy" data-img="images/smiski-buttsmiski.png" style="--bg:#cfe8a4; --size:90%">sparks joy</a>, <a class="end-p" href="#problem" data-img="images/dog.jpg">problem solves</a>, <a class="end-p" href="#iterative" data-img="linear-gradient(90deg,#d9262c 0 20%,#f5c518 0 40%,#2fa8e0 0 60%,#8cc63e 0 80%,#f58a1f 0)" style="--size:1.4em 100%; --repeat:repeat">is iterative</a>, <a class="end-p" href="#context" data-img="images/context-bg.jpg" style="--size:230%; --pos:8% 60%">lives in its context</a>, and <a class="end-p" href="#messy" data-img="images/mess.jpg">is messy</a>.</p>
+        <a class="link" href="#cover">Back to the beginning &#8634;</a>
+      </div>
     </div>
   </section>
 
@@ -271,25 +329,27 @@
 
 <nav class="pager" aria-label="Pages">
   <button id="prev" aria-label="Previous page">&larr;</button>
-  <a href="#cover" class="pager-contents">Contents</a>
+  <a href="#intro" class="pager-contents">Contents</a>
   <span id="pageLabel"></span>
   <button id="next" aria-label="Next page">&rarr;</button>
 </nav>
 
 <canvas id="confetti" aria-hidden="true"></canvas>
 
-<script src="js/book.js?v=28"></script>
-<script src="js/curious.js?v=28"></script>
-<script src="js/escape.js?v=28"></script>
-<script src="js/dialogue.js?v=28"></script>
-<script src="js/respect.js?v=28"></script>
-<script src="js/honest.js?v=28"></script>
-<script src="js/joy.js?v=28"></script>
-<script src="js/puzzle.js?v=28"></script>
-<script src="js/iterative.js?v=28"></script>
-<script src="js/lego.js?v=28"></script>
-<script src="js/context.js?v=28"></script>
-<script src="js/end.js?v=28"></script>
-<script src="js/messy.js?v=28"></script>
+<script src="js/book.js?v=32"></script>
+<script src="js/cover.js?v=32"></script>
+<script src="js/intro.js?v=32"></script>
+<script src="js/curious.js?v=32"></script>
+<script src="js/escape.js?v=32"></script>
+<script src="js/dialogue.js?v=32"></script>
+<script src="js/respect.js?v=32"></script>
+<script src="js/honest.js?v=32"></script>
+<script src="js/joy.js?v=32"></script>
+<script src="js/puzzle.js?v=32"></script>
+<script src="js/iterative.js?v=32"></script>
+<script src="js/lego.js?v=32"></script>
+<script src="js/context.js?v=32"></script>
+<script src="js/end.js?v=32"></script>
+<script src="js/messy.js?v=32"></script>
 </body>
 </html>

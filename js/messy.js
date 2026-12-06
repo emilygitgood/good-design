@@ -21,7 +21,9 @@
       const wrap = document.createElement('div');
       wrap.className = 'layer';
       wrap.style.cssText = `position:absolute; inset:0; animation-delay:${i * .25}s`;
-      wrap.innerHTML = txt.slice(txt.indexOf('<svg'));
+      // each SVG names its styles cls-1, cls-2...; give this one its own names so the files
+      // don't restyle each other once they're all on the same page
+      wrap.innerHTML = txt.slice(txt.indexOf('<svg')).replace(/cls-/g, `l${i}-cls-`);
       const svg = wrap.querySelector('svg');
       svg.removeAttribute('id');
       svg.setAttribute('preserveAspectRatio', 'none');
