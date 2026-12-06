@@ -14,7 +14,7 @@
   --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
   /* one set of sizes for every spread, so titles and text match from page to page */
   --title: 6.2cqw;                       /* every principle's title (Sparks Joy has its own) */
-  --body: clamp(11px, 1.25cqw, 20px);    /* every description */
+  --body: 1.25cqw;                       /* every description (scales with the page, so layouts hold at any size) */
   --lh: 1.32;                            /* line height of descriptions */
   --gap: 1.6cqw;                         /* space between a title, its text, and the orange hint */
   --edge: 3.5cqw;                        /* margin from the edge of the page */
@@ -259,8 +259,7 @@ p, dd, li { text-wrap: pretty; }
 
 /* ---------- 04 Respect ---------- */
 .respect .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.respect .blurry { filter: url(#glass) saturate(.9) brightness(1.04); transform: scale(1.05); }
-.respect .blurry.baked { filter: saturate(.9) brightness(1.04); }  /* the frost is already drawn into the picture */
+.respect .blurry { filter: saturate(.9) brightness(1.04); transform: scale(1.05); }  /* the frost is drawn into the picture itself */
 .respect .frost {
   position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; opacity: .5;
   background: repeating-linear-gradient(90deg, rgba(255,255,255,.35) 0 .25cqw, rgba(0,0,0,.06) .6cqw, transparent .9cqw 1.2cqw);
@@ -378,8 +377,8 @@ p, dd, li { text-wrap: pretty; }
   transition: transform .35s cubic-bezier(.3,1.6,.5,1), filter .35s;
 }
 /* once the legos are cut out of the paper: lift only their shape, and paper over the spot they left */
-.lifts.cut .piece { background-image: var(--cut); mix-blend-mode: normal; }
-.lifts.cut .patch { -webkit-mask: var(--patch) var(--bp) / var(--bs) no-repeat; mask: var(--patch) var(--bp) / var(--bs) no-repeat; }
+.lifts.cut .piece { background-image: url(../images/iterative-cut.png); mix-blend-mode: normal; }
+.lifts.cut .patch { background: url(../images/iterative-patch.png) var(--bp) / var(--bs) no-repeat; }
 .lifts:not(.cut) .lift:hover .patch, .lifts.cut .lift:hover .patch { opacity: 1; }
 .lift:hover .piece { transform: translateY(-1.1cqw) rotate(var(--tilt, -3deg)) scale(1.06); filter: drop-shadow(0 .9cqw .5cqw rgba(0,0,0,.22)); }
 .lego-svg { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; user-select: none; }
@@ -486,9 +485,9 @@ p, dd, li { text-wrap: pretty; }
 .wheel svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .wheel .lid { transform-box: fill-box; transform-origin: 50% 50%; }
 .wheel .lid.snap { transition: transform .55s cubic-bezier(.3,1.35,.5,1); }
-.wheel .ring-num { font: 700 7px var(--font); fill: #8a8a8a; text-anchor: middle; dominant-baseline: central; cursor: pointer; transition: fill .2s; }
-.wheel .ring-num.on { fill: var(--ink); }
-.wheel .ring-num:hover { fill: var(--orange); }
+.wheel .ring-num { font: 700 7px var(--font); fill: rgba(255,255,255,.72); text-anchor: middle; dominant-baseline: central; cursor: pointer; transition: fill .2s; }
+.wheel .ring-num.on { fill: #fff; font-size: 8.5px; }
+.wheel .ring-num:hover { fill: #fff; }
 .wheel .peek { cursor: pointer; }
 .wheel .lid-words { font: 700 5px var(--font); letter-spacing: .14em; text-transform: uppercase; fill: #bdb9b2; }
 .wheel-caption { position: absolute; left: calc(3.5 * var(--u)); bottom: calc(3.5 * var(--u)); width: calc(12.2 * var(--u)); }
@@ -527,17 +526,17 @@ p, dd, li { text-wrap: pretty; }
 .intro-go { position: absolute; left: 49.3cqw; top: 28.9cqw; width: 8.9cqw; height: 5.3cqw; border-radius: 50%; z-index: 5; }
 .hand-word { display: block; }
 .hand-word svg { display: block; width: 100%; height: auto; }
-.intro-hi { position: absolute; left: 53.6cqw; top: 2.2cqw; width: 20.7cqw; }
-.intro-text { position: absolute; left: 53.8cqw; top: 9cqw; width: 41.6cqw; }
-.intro-text p, .outro-text p { font-size: clamp(11px, 1cqw, 17px); line-height: 1.42; }
+.intro-hi { position: absolute; left: 53.6cqw; top: 2.4cqw; width: 17.5cqw; }
+.intro-text { position: absolute; left: 53.8cqw; top: 9.2cqw; width: 41.6cqw; }
+.intro-text p, .outro-text p { font-size: 1.02cqw; line-height: 1.42; }
 .intro-text p + p, .outro-text p + p { margin-top: 1cqw; }
-.intro-contents-title { position: absolute; left: 53.6cqw; top: 25cqw; width: 17cqw; }
-.intro-list { position: absolute; left: 75.5cqw; top: 25cqw; width: 21cqw; list-style: none; }
+.intro-contents-title { position: absolute; left: 53.6cqw; top: 23.6cqw; width: 14.5cqw; }
+.intro-list { position: absolute; left: 75.5cqw; top: 23.7cqw; width: 21cqw; list-style: none; }
 .intro-list a {
   display: flex; align-items: baseline; gap: .5cqw; text-decoration: none;
-  font-size: clamp(11px, 1cqw, 17px); line-height: 1.3; transition: color .15s, transform .15s;
+  font-size: 1.02cqw; line-height: 1.22; transition: color .15s, transform .15s;
 }
-.intro-list span { flex: none; width: 1.5cqw; font-size: max(9px, .72cqw); color: var(--muted); letter-spacing: .06em; }
+.intro-list span { flex: none; width: 1.5cqw; font-size: .72cqw; color: var(--muted); letter-spacing: .06em; }
 .intro-list a:hover { color: var(--orange); transform: translateX(.4cqw); }
 /* the outro: "Bye bye!!" writes itself across the page, then wobbles */
 .bye { position: absolute; left: 33.46%; top: 13.35%; width: 56.66%; }

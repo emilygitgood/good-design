@@ -7,7 +7,8 @@
    ========================================================= */
 (() => {
   const NS = 'http://www.w3.org/2000/svg';
-  const load = (url, prefix) => fetch(url).then(r => r.text()).then(txt => {
+  // the drawings are copied into js/drawings.js (so they work even when the page is opened from disk)
+  const load = (url, prefix) => (window.DRAWINGS && DRAWINGS[url] ? Promise.resolve(DRAWINGS[url]) : fetch(url).then(r => r.text())).then(txt => {
     // every exported SVG uses the same class names (cls-1...), so give each file its own
     txt = txt.replace(/cls-/g, prefix + '-cls-');
     const svg = new DOMParser().parseFromString(txt, 'image/svg+xml').documentElement;
@@ -27,7 +28,7 @@
   const HAND = [[-8, 192], [27, 192], [27, 213], [30, 220], [37, 223], [46, 229], [48, 240], [47, 252], [-8, 268]];
   const WRIST = [18, 260];
   // Millie, from the top of her ear down to where her feet meet the ground
-  const DOG = { x: 434, y: 424, w: 164, h: 118 };
+  const DOG = { x: 434, y: 424, w: 164, h: 113 };   // stops just above the ground line, so the ground stays put when she hops
 
   // a handwritten word from a bigger drawing, cropped to just that word
   function word(svg, viewBox) {

@@ -37,7 +37,7 @@
     </pattern>`;
 
   // the grey ring, with a number for each principle
-  svgEl('circle', { r: R_OUT, fill: '#e4e2de' }, svg);
+  svgEl('circle', { r: R_OUT, fill: '#f26a21' }, svg);
   const nums = items.map((a, k) => {
     const [x, y] = pt((R_IN + R_OUT) / 2, k * STEP);
     const t = svgEl('text', { x: x.toFixed(2), y: y.toFixed(2), class: 'ring-num' }, svg);
@@ -47,7 +47,7 @@
   });
   for (let k = 0; k < N; k++) {
     const [x0, y0] = pt(R_IN, (k + .5) * STEP), [x1, y1] = pt(R_OUT, (k + .5) * STEP);
-    svgEl('line', { x1: x0, y1: y0, x2: x1, y2: y1, stroke: '#cbc8c2', 'stroke-width': .5 }, svg);
+    svgEl('line', { x1: x0, y1: y0, x2: x1, y2: y1, stroke: 'rgba(255,255,255,.45)', 'stroke-width': .5 }, svg);
   }
 
   // the bottom disc: one picture in each slice, standing upright

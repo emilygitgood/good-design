@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Good Design</title>
 <meta name="description" content="Ten principles of good design: an interactive book by Emily Zhou.">
-<link rel="stylesheet" href="css/style.css?v=32">
+<link rel="stylesheet" href="css/style.css?v=33">
 </head>
 <body>
 
@@ -167,16 +167,8 @@
 
   <!-- ============ 04 RESPECTS THE USER ============ -->
   <section class="spread respect" id="respect" data-title="Respects the User">
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-      <!-- the bumpy "frosted glass" effect -->
-      <filter id="glass" x="-5%" y="-5%" width="110%" height="110%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="4" result="noise"/>
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="60" xChannelSelector="R" yChannelSelector="G" result="warp"/>
-        <feGaussianBlur in="warp" stdDeviation="5"/>
-      </filter>
-    </svg>
     <div class="stage" id="respectStage">
-      <img class="photo blurry" src="images/respect.jpg" alt="A person looking at a landscape painting in a gallery.">
+      <img class="photo blurry" src="images/respect-frost.jpg" alt="A person looking at a landscape painting in a gallery.">
       <div class="frost" aria-hidden="true"></div>
       <img class="photo sharp" src="images/respect.jpg" alt="" aria-hidden="true">
       <div class="frame" id="respectFrame" tabindex="0" aria-label="The person, framed. Hover or tap to see them clearly."></div>
@@ -336,20 +328,21 @@
 
 <canvas id="confetti" aria-hidden="true"></canvas>
 
-<script src="js/book.js?v=32"></script>
-<script src="js/cover.js?v=32"></script>
-<script src="js/intro.js?v=32"></script>
-<script src="js/curious.js?v=32"></script>
-<script src="js/escape.js?v=32"></script>
-<script src="js/dialogue.js?v=32"></script>
-<script src="js/respect.js?v=32"></script>
-<script src="js/honest.js?v=32"></script>
-<script src="js/joy.js?v=32"></script>
-<script src="js/puzzle.js?v=32"></script>
-<script src="js/iterative.js?v=32"></script>
-<script src="js/lego.js?v=32"></script>
-<script src="js/context.js?v=32"></script>
-<script src="js/end.js?v=32"></script>
-<script src="js/messy.js?v=32"></script>
+<script src="js/drawings.js?v=33"></script>
+<script src="js/book.js?v=33"></script>
+<script src="js/cover.js?v=33"></script>
+<script src="js/intro.js?v=33"></script>
+<script src="js/curious.js?v=33"></script>
+<script src="js/escape.js?v=33"></script>
+<script src="js/dialogue.js?v=33"></script>
+<script src="js/respect.js?v=33"></script>
+<script src="js/honest.js?v=33"></script>
+<script src="js/joy.js?v=33"></script>
+<script src="js/puzzle.js?v=33"></script>
+<script src="js/iterative.js?v=33"></script>
+<script src="js/lego.js?v=33"></script>
+<script src="js/context.js?v=33"></script>
+<script src="js/end.js?v=33"></script>
+<script src="js/messy.js?v=33"></script>
 </body>
 </html>

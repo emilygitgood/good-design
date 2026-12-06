@@ -17,7 +17,7 @@
     [{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
     { duration: 2200, delay: 500 + i * 150, easing: 'ease-in-out', fill: 'forwards' });
   LAYERS.forEach((src, i) => {
-    fetch(src).then(r => r.text()).then(txt => {
+    (window.DRAWINGS && DRAWINGS[src] ? Promise.resolve(DRAWINGS[src]) : fetch(src).then(r => r.text())).then(txt => {
       const wrap = document.createElement('div');
       wrap.className = 'layer';
       wrap.style.cssText = `position:absolute; inset:0; animation-delay:${i * .25}s`;
