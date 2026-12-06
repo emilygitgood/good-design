@@ -306,9 +306,9 @@ p, dd, li { text-wrap: pretty; }
 
 /* ---------- 06 Sparks joy ---------- */
 .joy { transition: background .7s; }
-.joy::before { /* the thin black frame around both pages, and the line down the middle */
+.joy::before { /* the thin black frame around both pages */
   content: ""; position: absolute; inset: .45cqw; border: 2px solid var(--ink); pointer-events: none; z-index: 1;
-  background: linear-gradient(var(--ink), var(--ink)) 50% 0 / 1px 100% no-repeat; transition: border-color .7s;
+  transition: border-color .7s;
 }
 .joy::after { display: none; }
 .joy-sparks { position: absolute; left: 2cqw; top: 1cqw; margin: 0; font-size: 10.2cqw; line-height: 1; font-weight: 700; text-transform: uppercase; letter-spacing: -.01em; transition: color .7s; }
@@ -337,7 +337,7 @@ p, dd, li { text-wrap: pretty; }
 .pull-cord:focus-visible .knob { outline: 3px solid var(--ink); outline-offset: 3px; }
 .joy-hint { position: absolute; left: 44.5cqw; top: 11.5cqw; z-index: 4; transition: opacity .4s; }
 .joy.dark { background: #0d120f; }
-.joy.dark::before { border-color: #2c3a30; background-image: linear-gradient(#2c3a30, #2c3a30); }
+.joy.dark::before { border-color: #2c3a30; }
 .joy.dark .joy-sparks, .joy.dark .joy-joy, .joy.dark .joy-body { color: #e8f6dc; }
 .joy.dark .joy-o { background: #0d120f; }
 .joy.dark .glowy, .joy.dark .joy-o img {
