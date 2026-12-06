@@ -1,0 +1,188 @@
+/* =========================================================
+   book.js: page turning, the page counter, and confetti.
+   Other files can listen for a page opening with:
+     document.addEventListener('pageshow:curious', fn)
+   ========================================================= */
+
+const Book = (() => {
+  const book = document.getElementById('book');
+  const spreads = [...book.querySelectorAll('.spread')];
+  const label = document.getElementById('pageLabel');
+  const prevBtn = document.getElementById('prev');
+  const nextBtn = document.getElementById('next');
+  const stacked = () => matchMedia('(max-width: 800px), (max-aspect-ratio: 1/1)').matches;
+  let current = 0;
+  let busy = false;
+
+  function announce(i) {
+    const s = spreads[i];
+    label.textContent = `${i + 1} / ${spreads.length} · ${s.dataset.title}`;
+    prevBtn.disabled = i === 0;
+    nextBtn.disabled = i === spreads.length - 1;
+    document.dispatchEvent(new CustomEvent('pageshow:' + s.id));
+  }
+
+  function setHash(id) {
+    history.replaceState(null, '', id === 'cover' ? location.pathname : '#' + id);
+  }
+
+  function show(i, instant) {
+    i = Math.max(0, Math.min(spreads.length - 1, i));
+    if (stacked()) {
+      current = i;
+      spreads[i].scrollIntoView({ behavior: instant ? 'auto' : 'smooth' });
+      document.dispatchEvent(new CustomEvent('pageshow:' + spreads[i].id));
+      return;
+    }
+    if (i === current && !instant) return;
+    if (busy) return;
+    const from = spreads[current], to = spreads[i];
+    const forward = i > current;
+    current = i;
+    setHash(to.id);
+
+    if (instant || from === to) {
+      spreads.forEach(s => s.className = s.className.replace(/\b(is-current|is-under|is-turning|turned)\b/g, '').trim());
+      to.classList.add('is-current');
+      announce(i);
+      return;
+    }
+
+    busy = true;
+    book.classList.add('busy');
+    let mover;
+    if (forward) {
+      // the current page lifts off to the left, revealing the next one underneath
+      to.classList.add('is-under');
+      mover = from;
+      from.classList.add('is-turning');
+      requestAnimationFrame(() => from.classList.add('turned'));
+    } else {
+      // the earlier page swings back in over the current one
+      from.classList.replace('is-current', 'is-under');
+      mover = to;
+      to.classList.add('turned');
+      void to.offsetWidth;
+      to.classList.add('is-turning');
+      requestAnimationFrame(() => requestAnimationFrame(() => to.classList.remove('turned')));
+    }
+
+    const done = () => {
+      mover.removeEventListener('transitionend', onEnd);
+      spreads.forEach(s => s.classList.remove('is-current', 'is-under', 'is-turning', 'turned'));
+      to.classList.add('is-current');
+      busy = false;
+      book.classList.remove('busy');
+      announce(i);
+    };
+    const onEnd = e => { if (e.target === mover && e.propertyName === 'transform') done(); };
+    mover.addEventListener('transitionend', onEnd);
+    setTimeout(() => busy && done(), 1300); // safety net
+  }
+
+  const indexOf = id => spreads.findIndex(s => s.id === id);
+
+  prevBtn.addEventListener('click', () => show(current - 1));
+  nextBtn.addEventListener('click', () => show(current + 1));
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input, textarea')) return;
+    if (e.key === 'ArrowRight') show(current + 1);
+    if (e.key === 'ArrowLeft') show(current - 1);
+  });
+  // links like <a href="#curious"> turn to that page instead of jumping
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const i = indexOf(a.getAttribute('href').slice(1));
+    if (i < 0) return;
+    e.preventDefault();
+    show(i);
+  });
+
+  // In the stacked phone layout, let each section know when it scrolls into view
+  const io = new IntersectionObserver(entries => {
+    if (!stacked()) return;
+    entries.forEach(en => en.isIntersecting && document.dispatchEvent(new CustomEvent('pageshow:' + en.target.id)));
+  }, { threshold: 0.35 });
+  spreads.forEach(s => io.observe(s));
+
+  window.addEventListener('hashchange', () => {
+    const i = indexOf(location.hash.slice(1) || 'cover');
+    if (i >= 0) show(i);
+  });
+
+  window.addEventListener('load', () => {
+    const start = Math.max(0, indexOf(location.hash.slice(1)));
+    current = start;
+    show(start, true);
+  });
+
+  return { show, isStacked: stacked };
+})();
+
+/* ---------- Confetti ---------- */
+const Confetti = (() => {
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  const colors = ['#e3202a', '#f6c419', '#1e5aa8', '#36aeea', '#8dc63f', '#f7941d', '#f28fb1', '#ffffff'];
+  let bits = [], running = false;
+
+  function size() {
+    const d = devicePixelRatio || 1;
+    canvas.width = innerWidth * d; canvas.height = innerHeight * d;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  addEventListener('resize', size); size();
+
+  function burst(x, y, count = 160, power = 1) {
+    for (let k = 0; k < count; k++) {
+      const a = Math.random() * Math.PI * 2;
+      const v = (4 + Math.random() * 11) * power;
+      bits.push({
+        x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 6 * power,
+        w: 6 + Math.random() * 7, h: 4 + Math.random() * 6,
+        r: Math.random() * 6, vr: (Math.random() - .5) * .4,
+        c: colors[(Math.random() * colors.length) | 0],
+        round: Math.random() < .25, life: 0
+      });
+    }
+    if (!running) { running = true; requestAnimationFrame(tick); }
+  }
+
+  function tick() {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    bits = bits.filter(b => b.y < innerHeight + 40 && b.life < 600);
+    for (const b of bits) {
+      b.life++; b.vy += .28; b.vx *= .985; b.vy *= .985;
+      b.x += b.vx; b.y += b.vy; b.r += b.vr;
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.r);
+      ctx.fillStyle = b.c;
+      if (b.c === '#ffffff') { ctx.strokeStyle = '#ddd'; ctx.lineWidth = .5; }
+      if (b.round) { ctx.beginPath(); ctx.arc(0, 0, b.h / 2, 0, 7); ctx.fill(); }
+      else { ctx.scale(1, Math.cos(b.life * .12 + b.r)); ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); }
+      ctx.restore();
+    }
+    if (bits.length) requestAnimationFrame(tick); else { running = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+  }
+
+  function fromElement(el, count, power) {
+    const r = el.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2, count, power);
+  }
+  return { burst, fromElement };
+})();
+
+/* ---------- Small helpers shared by the pages ---------- */
+// Turn a pointer event into coordinates inside an <svg>'s viewBox
+function svgPoint(svg, e) {
+  const p = svg.createSVGPoint();
+  p.x = e.clientX; p.y = e.clientY;
+  return p.matrixTransform(svg.getScreenCTM().inverse());
+}
+const SVGNS = 'http://www.w3.org/2000/svg';
+function svgEl(tag, attrs = {}, parent) {
+  const el = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) el.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(el);
+  return el;
+}

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_5" data-name="Layer 5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1451.55 576">
+  <defs>
+    <style>
+      .cls-1 {
+        font-family: DINCondensed-Bold, 'DIN Condensed';
+        letter-spacing: 0em;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4 {
+        font-weight: 700;
+      }
+
+      .cls-5 {
+        fill: #fff;
+        font-size: 30px;
+      }
+
+      .cls-2 {
+        font-family: HelveticaLTPro-Bold, 'Helvetica LT Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      }
+
+      .cls-6 {
+        font-family: Arial-Black, 'Arial Black';
+        font-weight: 800;
+      }
+
+      .cls-7 {
+        font-family: MarkerFelt-Wide, 'Marker Felt';
+      }
+
+      .cls-3 {
+        font-family: MinionConceptRoman-Bold, 'Minion Variable Concept';
+        font-variation-settings: 'wght' 700, 'opsz' 11;
+      }
+
+      .cls-4 {
+        font-family: BradleyHandITCTT-Bold, 'Bradley Hand';
+        letter-spacing: 0em;
+      }
+
+      .cls-8 {
+        font-family: BrushScriptMT, 'Brush Script MT';
+      }
+    </style>
+  </defs>
+  <text class="cls-5" transform="translate(663.92 95.63)"><tspan class="cls-3" x="0" y="0">m</tspan><tspan class="cls-8" x="24.99" y="0">i</tspan><tspan class="cls-4" x="31.86" y="0">s</tspan><tspan class="cls-2" x="45.48" y="0">t</tspan><tspan class="cls-8" x="55.47" y="0">a</tspan><tspan class="cls-6" x="67.64" y="0">k</tspan><tspan class="cls-1" x="87.65" y="0">e</tspan><tspan class="cls-7" x="98.75" y="0">s</tspan></text>
+</svg>

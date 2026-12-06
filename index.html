@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Good Design</title>
+<meta name="description" content="Ten principles of good design: an interactive book.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!--
+  HOW THIS FILE IS ORGANIZED
+  Each <section class="spread"> is one spread (two facing pages) of the book.
+  The order here is the order of the pages. All the words you see on the site
+  live in this file, so to fix a typo, find the sentence below and change it.
+-->
+
+<main class="book" id="book">
+
+  <!-- ============ COVER + CONTENTS ============ -->
+  <section class="spread cover" id="cover" data-title="Cover">
+    <div class="cover-left">
+      <h1>Good<br>design</h1>
+      <p class="cover-sub">An interactive book of ten principles.</p>
+      <p class="cover-hint">Pick a principle, or turn the page &rarr;</p>
+    </div>
+    <ol class="cover-list">
+      <li><a href="#curious"><span>01</span>is curious</a></li>
+      <li><a href="#escape"><span>02</span>escapes the studio</a></li>
+      <li><a href="#dialogue"><span>03</span>is a dialogue</a></li>
+      <li><a href="#respect"><span>04</span>respects the user</a></li>
+      <li><a href="#honest"><span>05</span>is honest</a></li>
+      <li><a href="#joy"><span>06</span>sparks joy</a></li>
+      <li><a href="#problem"><span>07</span>problem-solves</a></li>
+      <li><a href="#iterative"><span>08</span>is iterative</a></li>
+      <li><a href="#hands"><span>09</span>considers every hand it touches</a></li>
+      <li><a href="#messy"><span>10</span>is messy</a></li>
+    </ol>
+  </section>
+
+  <!-- ============ 01 IS CURIOUS ============ -->
+  <section class="spread curious" id="curious" data-title="Is Curious">
+    <div class="stage">
+      <button class="big-button" id="bigButton" aria-label="The big red button. Push it.">
+        <img src="images/bigred.png" alt="">
+        <!-- the two faces come from curious.svg (surprised) and curious2.svg (smiling) -->
+        <svg class="face face-before" viewBox="0.5 76.4 330 330" aria-hidden="true">
+          <circle cx="111.82" cy="187.67" r="4.86"/><circle cx="244.61" cy="192.53" r="4.86"/>
+          <path d="M162.27,219.54c-43.33,4.27-85.47,38.64-80.97,60.73,3.49,17.14,34.55,24.47,61.79,30.9,26.6,6.28,48.69,11.49,71.38,0,17.57-8.9,38.99-29.58,36.23-50.08C246.91,232.95,199.01,215.93,162.27,219.54Z"/>
+        </svg>
+        <svg class="face face-after" viewBox="0.5 76.4 330 330" aria-hidden="true">
+          <circle cx="111.82" cy="187.67" r="4.86"/><circle cx="244.61" cy="192.53" r="4.86"/>
+          <path d="M62.27,205.09c3.39,10.15,21.61,61.23,73.71,83.54,13.89,5.94,56.81,24.32,94.34,0,37.19-24.1,39.18-70.71,39.31-75.67"/>
+        </svg>
+      </button>
+    </div>
+    <div class="copy" style="--x:43; --y:5; --w:52">
+      <div class="swap before">
+        <h2 class="shout">I bet you want to know what happens when you push the button</h2>
+      </div>
+      <div class="swap after" aria-live="polite">
+        <span class="num">01</span>
+        <h2 class="shout">Be curious</h2>
+        <p>Curiosity is rewarded (sometimes with confetti!!! and happy buttons :)). Curious design asks questions about the world as it is and the world as it could be. It investigates the user&rsquo;s unmet needs and desires, learning, always.</p>
+        <p class="hint">Go on, push it again.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 ESCAPES THE STUDIO (waiting on object photos) ============ -->
+  <section class="spread placeholder" id="escape" data-title="Escapes the Studio">
+    <div class="copy" style="--x:5; --y:5; --w:36">
+      <span class="num">02</span>
+      <h2 class="shout">Escape the studio</h2>
+      <p>(Impossible, I know.) But in all seriousness, step outside the bubble of design regularly. Live life and experience as much as possible. Collect. Document. Think. About history, music, movement, politics. Be in the world, engage the world, and THEN bring the breadth of knowledge and experience to the studio.</p>
+    </div>
+    <div class="todo" style="--x:48; --y:5; --w:47; --h:30">
+      <p>Coming soon: a collection of objects from my life outside the studio. Click one to hear where it came from.</p>
+    </div>
+  </section>
+
+  <!-- ============ 03 IS A DIALOGUE ============ -->
+  <section class="spread dialogue" id="dialogue" data-title="Is a Dialogue">
+    <div class="stage">
+      <svg class="roots" id="roots" viewBox="0 0 1000 400" aria-hidden="true"></svg>
+    </div>
+    <div class="copy" style="--x:4; --y:9.5; --w:31">
+      <span class="num">03</span>
+      <h2 class="shout">Is a dialogue</h2>
+      <p>We are in relationship to the world, which means reciprocity is a requirement. Listen, hear, AND respond.</p>
+      <form class="talk" id="talk" autocomplete="off">
+        <p class="question" id="question">What&rsquo;s something outside of design that changed how you see the world?</p>
+        <div class="talk-row">
+          <input id="answer" maxlength="90" placeholder="Your answer&hellip;" aria-labelledby="question">
+          <button type="submit">Plant it</button>
+        </div>
+        <button type="button" class="link" id="nextQuestion">Another question &#8635;</button>
+      </form>
+      <p class="hint small">Each answer grows a new root.</p>
+    </div>
+  </section>
+
+  <!-- ============ 04 RESPECTS THE USER ============ -->
+  <section class="spread respect" id="respect" data-title="Respects the User">
+    <div class="stage" id="respectStage">
+      <img class="photo blurry" src="images/respect.jpg" alt="A person looking at a landscape painting in a gallery.">
+      <img class="photo sharp" src="images/respect.jpg" alt="" aria-hidden="true">
+      <div class="frame" id="respectFrame" tabindex="0" aria-label="The person, framed. Hover or tap to see them clearly."></div>
+    </div>
+    <div class="copy" style="--x:77; --y:4; --w:20">
+      <span class="num">04</span>
+      <h2 class="shout">Respect the user</h2>
+      <p>Keep the end user in mind always. In the end, we are public servants. We need to treat them with the care and consideration they deserve because without them, what are we?</p>
+      <p class="hint">Look closer at the person.</p>
+    </div>
+  </section>
+
+  <!-- ============ 05 IS HONEST ============ -->
+  <section class="spread honest" id="honest" data-title="Is Honest">
+    <div class="copy" style="--x:5; --y:4; --w:38">
+      <span class="num">05</span>
+      <h2 class="shout">Is honest</h2>
+      <p>The objects we design tell a story through their form, materials, and function. Good design is honest in its storytelling with nothing insincere or superfluous.</p>
+      <p class="hint">Run your mouse along the pencil to read its label.</p>
+    </div>
+    <div class="stage">
+      <svg class="pencil" id="pencil" viewBox="0 0 1000 90" role="img" aria-label="A yellow pencil">
+        <defs>
+          <linearGradient id="gYellow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffd84a"/><stop offset=".33" stop-color="#ffd84a"/>
+            <stop offset=".33" stop-color="#f6c419"/><stop offset=".66" stop-color="#f6c419"/>
+            <stop offset=".66" stop-color="#dfa90c"/><stop offset="1" stop-color="#dfa90c"/>
+          </linearGradient>
+          <linearGradient id="gMetal" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f4f4f4"/><stop offset=".45" stop-color="#bdbdbd"/><stop offset="1" stop-color="#8a8a8a"/>
+          </linearGradient>
+          <linearGradient id="gPink" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f7a9b8"/><stop offset="1" stop-color="#d9788c"/>
+          </linearGradient>
+        </defs>
+        <g class="part" data-part="eraser"><path d="M78 10 H40 Q10 10 10 45 Q10 80 40 80 H78 Z" fill="url(#gPink)"/></g>
+        <g class="part" data-part="ferrule">
+          <rect x="76" y="7" width="70" height="76" fill="url(#gMetal)"/>
+          <path d="M90 7v76M100 7v76M122 7v76M132 7v76" stroke="#7d7d7d" stroke-width="2"/>
+        </g>
+        <g class="part" data-part="paint"><rect x="146" y="10" width="640" height="70" fill="url(#gYellow)"/>
+          <text x="200" y="52" class="stamp">HB &nbsp;No. 2 &nbsp; &bull; &nbsp; MADE BY MANY HANDS</text></g>
+        <g class="part" data-part="wood">
+          <path d="M786 10 L912 37 L912 53 L786 80 Z" fill="#e7bf8f"/>
+          <path d="M786 10 L800 23 L786 30 Z M786 80 L800 67 L786 60 Z" fill="#dfa90c" opacity=".9"/>
+        </g>
+        <g class="part" data-part="graphite"><path d="M912 37 L985 45 L912 53 Z" fill="#3b3b3d"/></g>
+      </svg>
+    </div>
+    <aside class="label-panel" id="labelPanel" aria-live="polite">
+      <p class="label-kicker">Honest label</p>
+      <h3 id="labelTitle"></h3>
+      <dl>
+        <dt>What it is</dt><dd id="labelWhat"></dd>
+        <dt>Where it comes from</dt><dd id="labelWhere"></dd>
+        <dt>Whose hands</dt><dd id="labelHands"></dd>
+      </dl>
+    </aside>
+  </section>
+
+  <!-- ============ 06 SPARKS JOY (waiting on smiski photos) ============ -->
+  <section class="spread joy" id="joy" data-title="Sparks Joy">
+    <div class="stage">
+      <div class="shelf" id="shelf">
+        <!-- Replace these with <img class="glowy" src="images/smiski-1.png" alt="..."> once the photos are in -->
+        <div class="glowy stand-in"></div><div class="glowy stand-in tall"></div><div class="glowy stand-in"></div><div class="glowy stand-in tall"></div><div class="glowy stand-in"></div>
+      </div>
+      <button class="pull-cord" id="pullCord" aria-pressed="false" aria-label="Pull the cord to turn the lights off">
+        <span class="cord"></span><span class="knob"></span>
+      </button>
+    </div>
+    <div class="copy" style="--x:5; --y:5; --w:34">
+      <span class="num">06</span>
+      <h2 class="shout">Sparks joy</h2>
+      <p>Great design sparks feelings of happiness, delight, and wonder! It creates products/experiences that people cherish and has an enduring quality that inspires connection.</p>
+      <p class="hint">Pull the cord.</p>
+    </div>
+  </section>
+
+  <!-- ============ 07 PROBLEM-SOLVES ============ -->
+  <section class="spread problem" id="problem" data-title="Problem-Solves">
+    <div class="stage">
+      <svg class="puzzle" id="puzzle" viewBox="0 0 1000 400" aria-label="A 12-piece jigsaw puzzle. Drag each piece into its place."></svg>
+      <div class="orbit" id="orbit" aria-hidden="true"></div>
+    </div>
+    <div class="copy" style="--x:3.5; --y:3; --w:40">
+      <span class="num">07</span>
+      <h2 class="shout">Problem-solves</h2>
+      <p>Every decision should be made with purpose and with clear intent to solve real problems for real users.</p>
+      <p class="hint" id="puzzleHint">Drag the pieces into place.</p>
+    </div>
+    <button class="link reset" id="puzzleReset" type="button">Shuffle &#8635;</button>
+  </section>
+
+  <!-- ============ 08 IS ITERATIVE (two spreads) ============ -->
+  <section class="spread full-art" id="iterative" data-title="Is Iterative">
+    <img class="art" src="images/iterative.jpg" alt="The words 'Is Iterative' spelled in lego bricks, with a chain of lego models that change a little each time. Good design ought to be thoughtful and always attempt to improve on itself. It takes on many different shapes and goes through many evolutions.">
+  </section>
+
+  <section class="spread lego" id="build" data-title="Is Iterative: your turn">
+    <div class="stage">
+      <svg class="lego-svg" id="lego" viewBox="0 0 1000 400" aria-label="Lego builder. Drag bricks from the tray to build."></svg>
+    </div>
+    <div class="lego-tools">
+      <button class="link" id="legoClear" type="button">Clear</button>
+      <button class="link" id="legoSave" type="button">Save as image</button>
+    </div>
+  </section>
+
+  <!-- ============ 09 CONSIDERS EVERY HAND IT TOUCHES ============ -->
+  <section class="spread hands" id="hands" data-title="Considers Every Hand">
+    <div class="copy" style="--x:3.5; --y:3; --w:27">
+      <span class="num">09</span>
+      <h2 class="shout">Considers every hand it touches</h2>
+      <!-- DRAFT description: rewrite in your own words -->
+      <p>Every object passes through many hands: the people who dig up its materials, shape it, sell it, use it, and someday throw it away. Good design considers all of them, not just the last.</p>
+      <p class="hint">Follow Tidepool around the circle.</p>
+    </div>
+    <div class="stage">
+      <div class="ring" id="ring">
+        <svg class="ring-line" viewBox="0 0 100 100" aria-hidden="true">
+          <defs><marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+          <circle cx="50" cy="50" r="38" fill="none" stroke="#111" stroke-width=".35" stroke-dasharray="1.2 1.2"/>
+        </svg>
+        <div class="ring-center"><strong>Tidepool</strong><span>A jewelry dish made from reclaimed automotive aluminum.</span></div>
+      </div>
+    </div>
+    <aside class="step-panel" id="stepPanel" aria-live="polite">
+      <img id="stepImg" alt="">
+      <p class="num" id="stepNum"></p>
+      <h3 id="stepTitle"></h3>
+      <p class="hands-line" id="stepHands"></p>
+      <p id="stepText"></p>
+    </aside>
+  </section>
+
+  <!-- ============ 10 IS MESSY ============ -->
+  <section class="spread messy" id="messy" data-title="Is Messy">
+    <div class="stage" id="messStage">
+      <img class="art" src="images/mess.jpg" alt="Oil pastel scribbles in orange, red, green and blue.">
+      <canvas id="messCanvas"></canvas>
+      <div class="mess-type" id="messType" aria-hidden="true">
+        <!-- these lines weren't in the exported SVGs, so they're live text -->
+        <div class="layer mess-lines">
+          <p class="ml ml1">Pobody&rsquo;s nerfect. Take <em>risks</em>, make <b class="din">A LOT</b> of</p>
+          <p class="ml ml2">, <em>go back</em> &lt;---------,</p>
+          <p class="ml ml3">spread</p>
+          <p class="ml ml4">out ,</p>
+        </div>
+      </div>
+      <h2 class="messy-word">MESSY</h2>
+    </div>
+    <p class="sr-only">Pobody&rsquo;s nerfect. Take risks, make A LOT of mistakes, go back, spread out, go back again, and again. And MAKE A MESS. Draw on the page to add your own scribbles.</p>
+    <div class="mess-tools" id="messTools">
+      <div class="swatches" id="swatches"></div>
+      <button class="link" id="messier" type="button">Messier!</button>
+      <button class="link" id="messClean" type="button">Clean up</button>
+    </div>
+  </section>
+
+  <!-- ============ BACK COVER ============ -->
+  <section class="spread back" id="end" data-title="The End">
+    <div class="back-inner">
+      <p class="shout">Good design is curious, escapes the studio, is a dialogue, respects the user, is honest, sparks joy, problem-solves, is iterative, considers every hand it touches, and is messy.</p>
+      <a class="link" href="#cover">Back to the beginning &#8634;</a>
+    </div>
+  </section>
+
+</main>
+
+<nav class="pager" aria-label="Pages">
+  <button id="prev" aria-label="Previous page">&larr;</button>
+  <a href="#cover" class="pager-contents">Contents</a>
+  <span id="pageLabel"></span>
+  <button id="next" aria-label="Next page">&rarr;</button>
+</nav>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script src="js/book.js"></script>
+<script src="js/curious.js"></script>
+<script src="js/dialogue.js"></script>
+<script src="js/respect.js"></script>
+<script src="js/honest.js"></script>
+<script src="js/joy.js"></script>
+<script src="js/puzzle.js"></script>
+<script src="js/lego.js"></script>
+<script src="js/hands.js"></script>
+<script src="js/messy.js"></script>
+</body>
+</html>
