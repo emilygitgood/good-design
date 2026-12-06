@@ -6,12 +6,17 @@ const QUESTIONS = [
   'Good design, in one word?',
   'What’s an object you use every day that you’d redesign?'
 ];
+// Emily's replies: each one is used once before any repeats, in a new order every visit
 const REPLIES = [
   'ooh, I love that. thank you for telling me!',
   'that’s so good. I’m writing that down.',
   'yes!! I hadn’t thought of it like that.',
   'hmm, that’s making me think...',
-  'okay that’s a great answer'
+  'okay that’s a great answer',
+  'wait, I love this. tell me more sometime!',
+  'oh that’s so interesting!!',
+  'I feel like I learned something just now :)',
+  'haha yes, same honestly.'
 ];
 const GOODBYE = 'thanks for talking with me :) good design listens, hears, AND responds. that’s what you just did!';
 const MY_NAME = 'holyemolyz';
@@ -22,6 +27,14 @@ const MY_NAME = 'holyemolyz';
   const input = document.getElementById('imInput');
   const status = document.getElementById('imStatus');
   let q = 0, started = false, waiting = false;
+  let deck = [], last = '';
+  function nextReply() {
+    if (!deck.length) {
+      deck = REPLIES.filter(r => r !== last).sort(() => Math.random() - .5);
+    }
+    last = deck.pop();
+    return last;
+  }
 
   const time = () => new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 
@@ -70,10 +83,9 @@ const MY_NAME = 'holyemolyz';
     input.value = '';
     if (q < QUESTIONS.length) {
       q++;
-      const reply = REPLIES[Math.floor(Math.random() * REPLIES.length)];
-      emilyTypes(reply, ask);
+      emilyTypes(nextReply(), ask);
     } else {
-      emilyTypes(REPLIES[Math.floor(Math.random() * REPLIES.length)]);
+      emilyTypes(nextReply());
     }
   });
   input.addEventListener('keydown', e => {

@@ -46,7 +46,67 @@ const LEGO_BOXES = [
     const ink = new Uint8Array(N);
     for (let k = 0; k < N; k++) ink[k] = !m[k] && Math.max(d[k * 4], d[k * 4 + 1], d[k * 4 + 2]) < 120 ? 1 : 0;
     const near = pass(pass(ink, 2, true, 'any'), 2, false, 'any');  // plus the soft grey edge around each line
-    for (let k = 0; k < N; k++) if (near[k] && !m[k]) d[k * 4 + 3] = 0;
+    const gone = new Uint8Array(N);
+    for (let k = 0; k < N; k++) if (near[k] && !m[k]) { d[k * 4 + 3] = 0; gone[k] = 1; }
+
+    // the white lego windows are almost the same white as the paper, so fill in anything a
+    // model's outline closes around: inside each box, paint outward from the edges, and
+    // whatever the paint can't reach is part of the lego
+    LEGO_BOXES.forEach(([l, t, r, b]) => {
+      const w = r - l, h = b - t, wall = new Uint8Array(w * h), seen = new Uint8Array(w * h);
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const k = (t + y) * W + l + x;
+        if (gone[k]) continue;
+        if (Math.min(d[k * 4], d[k * 4 + 1], d[k * 4 + 2]) < 247) {
+          // thicken outlines by a pixel so tiny gaps in the faint grey edges still hold
+          for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+            const xx = x + dx, yy = y + dy;
+            if (xx >= 0 && yy >= 0 && xx < w && yy < h) wall[yy * w + xx] = 1;
+          }
+        }
+      }
+      const stack = [];
+      for (let x = 0; x < w; x++) stack.push(x, (h - 1) * w + x);
+      for (let y = 0; y < h; y++) stack.push(y * w, y * w + w - 1);
+      while (stack.length) {
+        const i = stack.pop();
+        if (seen[i] || wall[i]) continue;
+        seen[i] = 1;
+        const x = i % w;
+        if (x > 0) stack.push(i - 1);
+        if (x < w - 1) stack.push(i + 1);
+        if (i >= w) stack.push(i - w);
+        if (i < w * (h - 1)) stack.push(i + w);
+      }
+      // fill each enclosed pocket (not the outlines themselves), skipping tiny specks
+      for (let i0 = 0; i0 < w * h; i0++) {
+        if (seen[i0] || wall[i0]) continue;
+        const pocket = [], st = [i0];
+        seen[i0] = 1;
+        while (st.length) {
+          const i = st.pop(); pocket.push(i);
+          const x = i % w;
+          for (const j of [x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1, i - w, i + w]) {
+            if (j < 0 || j >= w * h || seen[j] || wall[j]) continue;
+            seen[j] = 1; st.push(j);
+          }
+        }
+        if (pocket.length < 40) continue;
+        pocket.forEach(i => {
+          const k = (t + Math.floor(i / w)) * W + l + (i % w);
+          if (!gone[k]) d[k * 4 + 3] = 255;
+        });
+        // and the outline pixels around the pocket, so the window has its edge
+        pocket.forEach(i => {
+          const x = i % w;
+          for (const j of [i - 1, i + 1, i - w, i + w, i - w - 1, i - w + 1, i + w - 1, i + w + 1]) {
+            if (j < 0 || j >= w * h || !wall[j] || Math.abs((j % w) - x) > 1) continue;
+            const k = (t + Math.floor(j / w)) * W + l + (j % w);
+            if (!gone[k]) d[k * 4 + 3] = Math.max(d[k * 4 + 3], 200);
+          }
+        });
+      }
+    });
     ctx.putImageData(px, 0, 0);
     const cut = c.toDataURL('image/png');
     wrap.style.setProperty('--cut', `url(${cut})`);

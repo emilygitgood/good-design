@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Good Design</title>
 <meta name="description" content="Ten principles of good design: an interactive book by Emily Zhou.">
-<link rel="stylesheet" href="css/style.css?v=17">
+<link rel="stylesheet" href="css/style.css?v=23">
 </head>
 <body>
 
@@ -199,6 +199,7 @@
     <div class="t-block problem-copy">
       <p class="t-body">Every decision should be made with purpose and with clear intent to solve real problems for real users.</p>
       <p class="hint" id="puzzleHint">Time to apply your problem solving for a surprise.</p>
+      <button class="link puzzle-confetti" id="puzzleConfetti" type="button" hidden>More confetti!</button>
     </div>
     <div class="orbit" id="orbit" aria-hidden="true"></div>
     <button class="link reset" id="puzzleReset" type="button">Shuffle &#8635;</button>
@@ -260,7 +261,8 @@
   <!-- ============ BACK COVER ============ -->
   <section class="spread back" id="end" data-title="The End">
     <div class="back-inner">
-      <p class="shout">Good design is curious, escapes the studio, is a dialogue, respects the user, considers every hand it touches, sparks joy, problem solves, is iterative, lives in its context, and is messy.</p>
+      <!-- each principle is filled with a picture from its spread (set in its style); hover to lift it, click to go back -->
+      <p class="end-list">Good design <a class="end-p" href="#curious" data-img="images/bigred.png" style="--bg:#e0262b; --size:120%">is curious</a>, <a class="end-p" href="#escape" data-img="images/escape/postcard.png">escapes the studio</a>, <a class="end-p" href="#dialogue" data-img="images/dialogue-bg.jpg">is a dialogue</a>, <a class="end-p" href="#respect" data-img="images/respect.jpg">respects the user</a>, <a class="end-p" href="#hands" data-img="images/pencil-side.png" style="--bg:#f2c230; --size:auto 34%; --repeat:repeat">considers every hand it touches</a>, <a class="end-p" href="#joy" data-img="images/smiski-buttsmiski.png" style="--bg:#cfe8a4; --size:90%">sparks joy</a>, <a class="end-p" href="#problem" data-img="images/dog.jpg">problem solves</a>, <a class="end-p" href="#iterative" data-img="linear-gradient(90deg,#d9262c 0 20%,#f5c518 0 40%,#2fa8e0 0 60%,#8cc63e 0 80%,#f58a1f 0)" style="--size:1.4em 100%; --repeat:repeat">is iterative</a>, <a class="end-p" href="#context" data-img="images/context-bg.jpg" style="--size:230%; --pos:8% 60%">lives in its context</a>, and <a class="end-p" href="#messy" data-img="images/mess.jpg">is messy</a>.</p>
       <a class="link" href="#cover">Back to the beginning &#8634;</a>
     </div>
   </section>
@@ -276,17 +278,18 @@
 
 <canvas id="confetti" aria-hidden="true"></canvas>
 
-<script src="js/book.js?v=17"></script>
-<script src="js/curious.js?v=17"></script>
-<script src="js/escape.js?v=17"></script>
-<script src="js/dialogue.js?v=17"></script>
-<script src="js/respect.js?v=17"></script>
-<script src="js/honest.js?v=17"></script>
-<script src="js/joy.js?v=17"></script>
-<script src="js/puzzle.js?v=17"></script>
-<script src="js/iterative.js?v=17"></script>
-<script src="js/lego.js?v=17"></script>
-<script src="js/context.js?v=17"></script>
-<script src="js/messy.js?v=17"></script>
+<script src="js/book.js?v=23"></script>
+<script src="js/curious.js?v=23"></script>
+<script src="js/escape.js?v=23"></script>
+<script src="js/dialogue.js?v=23"></script>
+<script src="js/respect.js?v=23"></script>
+<script src="js/honest.js?v=23"></script>
+<script src="js/joy.js?v=23"></script>
+<script src="js/puzzle.js?v=23"></script>
+<script src="js/iterative.js?v=23"></script>
+<script src="js/lego.js?v=23"></script>
+<script src="js/context.js?v=23"></script>
+<script src="js/end.js?v=23"></script>
+<script src="js/messy.js?v=23"></script>
 </body>
 </html>

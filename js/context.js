@@ -20,4 +20,24 @@ const CONTEXT_CHIPS = [
     c.innerHTML = '<i></i>';
     wrap.appendChild(c);
   });
+
+  // keep the words easy to read: any circle sitting under the title or the paragraph is
+  // painted over with white (the chip's own white backing covers the circle in the photo)
+  const words = [document.querySelector('.context-title'), document.querySelector('.context-body')];
+  function clearUnderText() {
+    const lines = [];
+    words.forEach(el => {
+      const r = document.createRange();
+      r.selectNodeContents(el);
+      lines.push(...r.getClientRects());
+    });
+    wrap.querySelectorAll('.chip').forEach(c => {
+      const b = c.getBoundingClientRect(), pad = b.width * .4;
+      const hit = lines.some(l => b.right + pad > l.left && b.left - pad < l.right && b.bottom + pad > l.top && b.top - pad < l.bottom);
+      c.classList.toggle('hidden', hit);
+    });
+  }
+  document.addEventListener('pageshow:context', clearUnderText);
+  addEventListener('resize', clearUnderText);
+  addEventListener('load', clearUnderText);
 })();

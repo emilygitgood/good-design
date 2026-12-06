@@ -130,6 +130,7 @@ const PUZZLE = {
     svg.classList.add('solved');
     hint.textContent = PUZZLE.solvedText;
     Confetti.fromElement(svg, 140, .9);
+    confettiBtn.hidden = false;
 
     // her head does one big lap around the page, then lands under the words
     const box = orbit.getBoundingClientRect();
@@ -140,7 +141,7 @@ const PUZZLE = {
     const size = box.width * .09;
     const cx = box.width / 2, cy = box.height / 2, rx = box.width * .42, ry = box.height * .36;
     const endX = box.width * .72, endY = box.height * .68;
-    const t0 = performance.now(), lap = 3200, land = 900;
+    const t0 = performance.now(), lap = 1700, land = 550;
     (function frame(now) {
       const el = now - t0;
       let x, y, s, rot;
@@ -159,7 +160,10 @@ const PUZZLE = {
     })(t0);
   }
 
-  document.getElementById('puzzleReset').addEventListener('click', build);
+  // once it's solved: more confetti whenever you like, no need to solve it again
+  const confettiBtn = document.getElementById('puzzleConfetti');
+  confettiBtn.addEventListener('click', () => Confetti.fromElement(confettiBtn, 160, 1));
+  document.getElementById('puzzleReset').addEventListener('click', () => { confettiBtn.hidden = true; build(); });
   const pre = new Image();
   pre.onload = build; pre.onerror = build;
   pre.src = PUZZLE.image;
