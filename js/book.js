@@ -26,9 +26,21 @@ const Book = (() => {
   const stacked = () => matchMedia('(max-width: 800px), (max-aspect-ratio: 1/1)').matches;
   let current = 0;
   let busy = false;
+  const shield = document.createElement('div');
+  shield.className = 'turn-shield';
+  book.appendChild(shield);
+  spreads.forEach(s => s.insertAdjacentHTML('beforeend', '<div class="page-shade" aria-hidden="true"></div>'));
+
+  // get every picture decoded ahead of time, so a page doesn't hitch the first time it turns into view
+  window.addEventListener('load', () => {
+    const imgs = [...document.querySelectorAll('.spread img')];
+    const next = () => { const im = imgs.shift(); if (im) (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => setTimeout(next, 30)); };
+    setTimeout(next, 300);
+  });
 
   function announce(i) {
     const s = spreads[i];
+    spreads.forEach((sp, k) => sp.classList.toggle('is-near', !stacked() && Math.abs(k - i) === 1));
     label.textContent = `${i + 1} / ${spreads.length} · ${s.dataset.title}`;
     prevBtn.disabled = i === 0;
     nextBtn.disabled = i === spreads.length - 1;
@@ -52,9 +64,9 @@ const Book = (() => {
     const from = spreads[current], to = spreads[i];
     const forward = i > current;
     current = i;
-    setHash(to.id);
 
     if (instant || from === to) {
+      setHash(to.id);
       spreads.forEach(s => s.className = s.className.replace(/\b(is-current|is-under|is-turning|turned)\b/g, '').trim());
       to.classList.add('is-current');
       announce(i);
@@ -62,7 +74,7 @@ const Book = (() => {
     }
 
     busy = true;
-    book.classList.add('busy');
+    shield.style.display = 'block';
     let mover;
     if (forward) {
       // the current page lifts off to the left, revealing the next one underneath
@@ -85,7 +97,8 @@ const Book = (() => {
       spreads.forEach(s => s.classList.remove('is-current', 'is-under', 'is-turning', 'turned'));
       to.classList.add('is-current');
       busy = false;
-      book.classList.remove('busy');
+      shield.style.display = '';
+      setHash(to.id);   // updated after the turn: changing the address can make some browsers pause
       announce(i);
     };
     const onEnd = e => { if (e.target === mover && e.propertyName === 'transform') done(); };

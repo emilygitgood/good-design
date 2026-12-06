@@ -15,6 +15,7 @@ const LEGO_BOXES = [
   // cut the legos out of the white paper, so a lifted model is just its own shape (no white box)
   const src = new Image();
   src.onload = () => {
+    const T0 = performance.now();
     const c = document.createElement('canvas'); c.width = W; c.height = H;
     const ctx = c.getContext('2d'); ctx.drawImage(src, 0, 0, W, H);
     const px = ctx.getImageData(0, 0, W, H), d = px.data;
@@ -26,9 +27,12 @@ const LEGO_BOXES = [
     // then the solid lego shapes are grown back to their full size
     const N = W * H, solid = new Uint8Array(N);
     for (let k = 0; k < N; k++) solid[k] = d[k * 4 + 3] > 128 ? 1 : 0;
+    // only the area around each model needs this, which keeps it quick (no stutter on page turns)
+    const M = 14, RECTS = LEGO_BOXES.map(([l, t, r, b]) =>
+      [Math.max(0, l - M), Math.max(0, t - M), Math.min(W, r + M), Math.min(H, b + M)]);
     const pass = (a, r, horiz, mode) => {
       const out = new Uint8Array(N);
-      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      for (const [x0, y0, x1, y1] of RECTS) for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
         let hit = mode === 'all' ? 1 : 0;
         for (let s = -r; s <= r; s++) {
           const xx = horiz ? x + s : x, yy = horiz ? y : y + s;
@@ -109,6 +113,7 @@ const LEGO_BOXES = [
     });
     ctx.putImageData(px, 0, 0);
     const cut = c.toDataURL('image/png');
+    window.__cutMs = performance.now() - T0;
     wrap.style.setProperty('--cut', `url(${cut})`);
     wrap.classList.add('cut');
   };

@@ -50,15 +50,22 @@ img { display: block; max-width: 100%; }
   overflow: hidden;
   visibility: hidden;
   transform-origin: left center;
-  transform-style: preserve-3d;
   backface-visibility: hidden;
   box-shadow: 0 24px 60px rgba(0,0,0,.16), 0 2px 6px rgba(0,0,0,.08);
 }
+/* the pages either side of the open one are drawn ahead of time, hidden behind it,
+   so a page turn can start straight away without a stutter */
+.spread.is-near { visibility: visible; z-index: 0; will-change: transform; }
 .spread.is-current { visibility: visible; z-index: 2; }
 .spread.is-under   { visibility: visible; z-index: 1; }
-.spread.is-turning { visibility: visible; z-index: 3; transition: transform .85s cubic-bezier(.55,.06,.3,1), filter .85s; }
-.spread.turned     { transform: rotateY(-108deg); filter: brightness(.85); }
-.book.busy .spread { pointer-events: none; }
+.spread.is-turning { visibility: visible; z-index: 3; will-change: transform; transition: transform .85s cubic-bezier(.55,.06,.3,1); }
+.spread.turned     { transform: rotateY(-108deg); }
+/* the turning page darkens a little as it lifts: a see-through layer that fades in
+   (cheaper for the browser than dimming the whole page, so the turn stays smooth) */
+.page-shade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 30; transition: opacity .85s cubic-bezier(.55,.06,.3,1); }
+.spread.turned .page-shade { opacity: .15; }
+/* while a page turns, a see-through shield stops clicks (one element: cheaper than restyling every page) */
+.turn-shield { position: absolute; inset: 0; z-index: 10; display: none; }
 
 /* the fold down the middle of each spread */
 .spread::after {
@@ -371,6 +378,7 @@ p, dd, li { text-wrap: pretty; }
 .problem-title { position: absolute; left: var(--edge); top: var(--edge); margin: 0; z-index: 5; pointer-events: none; }
 .problem-copy { left: 53.5cqw; top: var(--edge); width: 34cqw; }
 .puzzle-confetti { display: block; margin-top: var(--gap); }
+.puzzle-confetti[hidden] { display: none; }
 .problem .reset { position: absolute; right: 3cqw; bottom: 2cqw; z-index: 6; }
 .orbit { position: absolute; inset: 0; pointer-events: none; z-index: 8; }
 .orbit img { position: absolute; left: 0; top: 0; width: 9cqw; height: auto; will-change: transform; filter: drop-shadow(0 .4cqw .8cqw rgba(0,0,0,.25)); }
@@ -411,11 +419,11 @@ p, dd, li { text-wrap: pretty; }
   transition: transform .35s cubic-bezier(.3,1.6,.5,1), box-shadow .35s;
 }
 .chip:hover { z-index: 3; }
-.chip.hidden { pointer-events: none; }
+.chip.hidden { pointer-events: none; box-shadow: 0 0 0 .25cqw #fff; }  /* cover the circle's soft edge too */
 .chip.hidden i { display: none; }
 .chip:hover i { transform: translateY(-.7cqw) scale(1.4) rotate(var(--tilt, 0deg)); box-shadow: 0 .55cqw .7cqw rgba(0,0,0,.22); }
-.context-title { position: absolute; left: 58cqw; bottom: var(--edge); margin: 0; z-index: 5; pointer-events: none; }
-.context-body { position: absolute; left: 77cqw; top: 18.4cqw; width: 19.5cqw; z-index: 5; pointer-events: none; }
+.context-title { position: absolute; left: 56cqw; bottom: var(--edge); margin: 0; z-index: 5; pointer-events: none; }
+.context-body { position: absolute; left: 75.4cqw; top: 18.4cqw; width: 21cqw; z-index: 5; pointer-events: none; text-wrap: balance; }
 
 /* ---------- 10 Messy ---------- */
 .messy .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
